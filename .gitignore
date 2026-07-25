@@ -7,9 +7,22 @@ env/
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Environment variables / secrets
 .env
+
+# App-generated data
+uploads/
+outputs/
+temp/
+logs/
+
+# Editor / IDE files
+.vscode/
+.idea/
 
 # OS generated files
 .DS_Store
