@@ -1,0 +1,31 @@
+# ── FastAPI & web server ─────────────────────────────────────
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+python-multipart==0.0.20
+jinja2==3.1.5
+pydantic-settings==2.7.0
+
+# ── ML / ASR ─────────────────────────────────────────────────
+faster-whisper==1.2.1
+ctranslate2==4.8.1
+
+# ── Translation ───────────────────────────────────────────────
+transformers==4.48.3
+sentencepiece>=0.2.1
+sacremoses==0.1.1
+accelerate==1.3.0
+torch>=2.6.0           # CPU-only → use torch==2.5.1+cpu
+torchvision>=0.21.0    # may be needed for some model backends
+
+# ── Optional: Gemini proofreading ────────────────────────────
+# Uncomment if you have a GOOGLE_API_KEY
+google-genai==0.8.0
+
+
+# ── Optional: HuggingFace Hub auth (for private models) ──────
+# huggingface_hub==0.27.1
+
+# ── Utilities ─────────────────────────────────────────────────
+ffmpeg-python==0.2.0   # Python bindings (subprocess fallback used for safety)
+aiofiles==24.1.0
+python-dotenv==1.0.1

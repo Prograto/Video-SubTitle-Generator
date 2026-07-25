@@ -1,0 +1,18 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Default,Inter,24,&H00FFFFFF,&H000000FF,&H00000000,&HFF000000,-1,0,0,0,100,100,0,0,1,2,1,2,110,110,58,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.00,0:00:02.24,Default,,0,0,0,,{\fad(120,160)}హాయ్ గాయ్స్ వీడియో ఇన్ని రోజులు
+Dialogue: 0,0:00:02.24,0:00:04.84,Default,,0,0,0,,{\fad(120,160)}లేటవ్వడానికి కారణం ఏంటంటే వాయిస్ జనరేట్
+Dialogue: 0,0:00:04.84,0:00:06.52,Default,,0,0,0,,{\fad(120,160)}క్యాప్షన్ల మీద వర్క్ చేస్తున్నా
+Dialogue: 0,0:00:06.52,0:00:10.80,Default,,0,0,0,,{\fad(120,160)}అది ఆల్మోస్ట్ కంప్లీట్ అయింది
+Dialogue: 0,0:00:11.78,0:00:13.52,Default,,0,0,0,,{\fad(120,160)}చూద్దాం అది ఎంత కరెక్ట్ గా వస్తుందో
+Dialogue: 0,0:00:13.52,0:00:14.16,Default,,0,0,0,,{\fad(120,160)}నేను దాన్ని వాడి

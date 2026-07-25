@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Captioner — Automatic Subtitle Generator</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- ── Header ────────────────────────────────────── -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-icon">🎬</span>
+        <span class="logo-text">VideoCaptioner</span>
+      </div>
+      <nav class="nav-links">
+        <a href="/api/docs" target="_blank">API Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── Hero ─────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge-row">
+        <span class="hero-badge">Premium Caption Studio</span>
+        <span class="hero-badge hero-badge-soft">Telugu + English + Mixed Speech</span>
+      </div>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            Premium captions for<br/>
+            <span class="gradient-text">videos that need to feel finished.</span>
+          </h1>
+          <p class="hero-sub">
+            Upload a video, choose your language and style, then export cinematic subtitles,
+            animated captions, and editable transcript-ready results in one clean workflow.
+          </p>
+          <div class="hero-actions">
+            <a href="#upload-panel" class="btn btn-primary">Start Captioning</a>
+            <a href="/api/docs" target="_blank" class="btn btn-outline">View API</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>5</strong><span>Caption styles</span></div>
+            <div><strong>4</strong><span>Animations</span></div>
+            <div><strong>3</strong><span>Export modes</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card hero-card-main">
+            <div class="hero-card-head">
+              <span class="live-pill">LIVE PREVIEW</span>
+              <span class="hero-card-chip">Pro Studio</span>
+            </div>
+            <div class="hero-caption-sample">Design, edit, and export captions with a premium finish.</div>
+            <div class="hero-card-foot">
+              <span>Soft Fade</span>
+              <span>Inter</span>
+              <span>Large</span>
+            </div>
+          </div>
+          <div class="hero-card hero-card-floating">
+            <div class="hero-mini-title">Smart handling</div>
+            <div class="hero-mini-copy">Mixed speech, speaker turns, and confidence warnings are built in.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Main App ───────────────────────────────────── -->
+  <main class="container app-grid">
+
+    <!-- LEFT PANEL: Upload & Config -->
+    <section class="panel upload-panel" id="upload-panel">
+      <h2 class="panel-title">1 · Upload Video</h2>
+
+      <!-- Drop zone -->
+      <div class="drop-zone" id="drop-zone">
+        <div class="drop-icon">📁</div>
+        <p class="drop-label">Drag &amp; drop your video here</p>
+        <p class="drop-sub">or</p>
+        <label class="btn btn-outline" for="file-input">Browse file</label>
+        <input type="file" id="file-input" accept="video/*" hidden />
+        <p class="drop-formats">MP4 · MKV · AVI · MOV · WEBM · up to 2 GB</p>
+      </div>
+
+      <!-- File preview -->
+      <div class="file-preview hidden" id="file-preview">
+        <span class="file-icon">🎞️</span>
+        <div class="file-info">
+          <span class="file-name" id="file-name"></span>
+          <span class="file-size" id="file-size"></span>
+        </div>
+        <button class="btn-icon" id="file-remove" title="Remove">✕</button>
+      </div>
+
+      <!-- Caption Mode -->
+      <div class="field-group">
+        <label class="field-label">2 · Caption Mode</label>
+        <div class="mode-grid" id="mode-grid">
+          <!-- Populated by JS from /api/v1/modes -->
+          <div class="mode-skeleton"></div>
+          <div class="mode-skeleton"></div>
+          <div class="mode-skeleton"></div>
+          <div class="mode-skeleton"></div>
+        </div>
+      </div>
+
+      <div class="caption-designer" aria-label="Caption designer">
+        <div class="designer-heading">
+          <div>
+            <label class="field-label">3 · Caption Design</label>
+            <p>Choose a polished treatment for your export.</p>
+          </div>
+          <span class="pro-badge">PRO STUDIO</span>
+        </div>
+
+        <div class="style-preview" id="style-preview">
+          <div class="preview-topline"><span class="live-dot"></span> LIVE CAPTION PREVIEW</div>
+          <div class="preview-scene"><span class="preview-caption" id="preview-caption">Make every word feel intentional.</span></div>
+          <div class="preview-meta" id="preview-meta">Classic · Inter · Medium · Soft Fade</div>
+        </div>
+
+        <div class="designer-section">
+          <label class="field-label">Caption style</label>
+          <div class="style-grid" id="style-grid">
+            <button type="button" class="style-card selected" data-style="classic"><span class="style-swatch classic">Aa</span><span>Classic</span></button>
+            <button type="button" class="style-card" data-style="studio"><span class="style-swatch studio">Aa</span><span>Studio</span></button>
+            <button type="button" class="style-card" data-style="creator"><span class="style-swatch creator">Aa</span><span>Creator</span></button>
+            <button type="button" class="style-card" data-style="neon"><span class="style-swatch neon">Aa</span><span>Neon</span></button>
+            <button type="button" class="style-card" data-style="minimal"><span class="style-swatch minimal">Aa</span><span>Minimal</span></button>
+          </div>
+        </div>
+
+        <div class="control-grid">
+          <label class="select-control">Font
+            <select id="caption-font">
+              <option value="Inter">Inter</option><option value="Montserrat">Montserrat</option><option value="Poppins">Poppins</option><option value="Noto Sans">Noto Sans</option><option value="Noto Sans Telugu">Noto Sans Telugu</option>
+            </select>
+          </label>
+          <label class="select-control">Animation
+            <select id="caption-animation"><option value="fade">Soft Fade</option><option value="pop">Pop In</option><option value="rise">Rise</option><option value="none">None</option></select>
+          </label>
+        </div>
+        <div class="size-control">
+          <div><label class="field-label" for="caption-size">Caption size</label><span id="size-value">Medium</span></div>
+          <input id="caption-size" type="range" min="0" max="3" value="1" step="1" aria-label="Caption size" />
+          <div class="size-labels"><span>Small</span><span>Medium</span><span>Large</span><span>XL</span></div>
+        </div>
+        <p class="designer-note">Language-ready typography · Telugu, English and romanized captions supported.</p>
+      </div>
+
+      <!-- Submit -->
+      <button class="btn btn-primary btn-full" id="submit-btn" disabled>
+        <span id="submit-label">Generate Captions</span>
+        <span class="btn-spinner hidden" id="submit-spinner"></span>
+      </button>
+    </section>
+
+    <!-- RIGHT PANEL: Progress & Results -->
+    <section class="panel result-panel" id="result-panel">
+
+      <!-- Idle state -->
+      <div class="idle-state" id="idle-state">
+        <div class="idle-icon">⚡</div>
+        <p>Your results will appear here after processing.</p>
+      </div>
+
+      <!-- Progress state -->
+      <div class="progress-state hidden" id="progress-state">
+        <h2 class="panel-title">Processing…</h2>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+        </div>
+        <p class="progress-pct" id="progress-pct">0%</p>
+        <p class="progress-msg" id="progress-msg">Queued…</p>
+
+        <!-- Stage indicators -->
+        <div class="stages" id="stages">
+          <div class="stage" data-stage="extracting_audio" id="stage-extract">
+            <span class="stage-icon">🔊</span>
+            <span>Extract Audio</span>
+          </div>
+          <div class="stage" data-stage="transcribing" id="stage-transcribe">
+            <span class="stage-icon">📝</span>
+            <span>Transcribe</span>
+          </div>
+          <div class="stage" data-stage="correcting" id="stage-correct">
+            <span class="stage-icon">✨</span>
+            <span>Proofread</span>
+          </div>
+          <div class="stage" data-stage="translating" id="stage-translate">
+            <span class="stage-icon">🌐</span>
+            <span>Translate</span>
+          </div>
+          <div class="stage" data-stage="rendering_video" id="stage-render">
+            <span class="stage-icon">🎬</span>
+            <span>Render</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error state -->
+      <div class="error-state hidden" id="error-state">
+        <div class="error-icon">❌</div>
+        <h3>Processing Failed</h3>
+        <p class="error-msg" id="error-msg"></p>
+        <button class="btn btn-outline" id="retry-btn">Try Again</button>
+      </div>
+
+      <!-- Result state -->
+      <div class="result-state hidden" id="result-state">
+        <div class="result-header">
+          <span class="success-badge">✅ Done</span>
+          <h2 class="panel-title" style="margin:0">Captions Ready</h2>
+        </div>
+
+        <div class="quality-note hidden" id="quality-note"></div>
+
+        <div class="edit-toolbar">
+          <button class="btn btn-outline" id="save-edits-btn" type="button">Save Edits</button>
+          <button class="btn btn-ghost" id="reset-edits-btn" type="button">Reset Changes</button>
+        </div>
+        <div class="edit-status hidden" id="edit-status"></div>
+
+        <!-- Download buttons -->
+        <div class="download-group">
+          <a class="btn btn-primary" id="dl-video" href="#" download>
+            ⬇ Download Video (MP4)
+          </a>
+          <a class="btn btn-outline" id="dl-srt" href="#" download>
+            ⬇ SRT File
+          </a>
+          <a class="btn btn-outline" id="dl-vtt" href="#" download>
+            ⬇ VTT File
+          </a>
+        </div>
+
+        <!-- Caption preview table -->
+        <div class="preview-wrap">
+          <h3 class="preview-title">Caption Preview</h3>
+          <div class="preview-search">
+            <input type="text" id="preview-search" placeholder="Search captions…" />
+          </div>
+          <div class="caption-table-wrap">
+            <table class="caption-table" id="caption-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Start</th>
+                  <th>End</th>
+                  <th>Speaker</th>
+                  <th>Text</th>
+                </tr>
+              </thead>
+              <tbody id="caption-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- New job -->
+        <button class="btn btn-ghost btn-full" id="new-job-btn">
+          ↩ Caption Another Video
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ── Features ──────────────────────────────────── -->
+  <section class="features">
+    <div class="container features-grid">
+      <div class="feature-card">
+        <span class="feat-icon">🎯</span>
+        <h3>Word-Accurate Timing</h3>
+        <p>Whisper-powered segmentation with VAD and quality-aware retries for cleaner subtitle timing.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feat-icon">🌐</span>
+        <h3>Language Ready</h3>
+        <p>Telugu, English, romanized Telugu, and mixed-speech handling with editable exports.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feat-icon">✨</span>
+        <h3>AI Proofreading</h3>
+        <p>Optional Gemini correction for Telugu and English before captions are finalized.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feat-icon">📄</span>
+        <h3>Studio Exports</h3>
+        <p>Burned-in MP4, SRT, and VTT outputs plus editable caption review before download.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built with FastAPI · faster-whisper · NLLB-200 · ffmpeg</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

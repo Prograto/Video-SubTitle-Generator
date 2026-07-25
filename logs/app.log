@@ -1,0 +1,800 @@
+2026-07-20 10:23:55,658 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 10:23:55,659 [INFO] app.main: 📁 Directories initialized
+2026-07-20 10:26:06,601 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 10:26:09,181 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 10:26:09,182 [INFO] app.main: 📁 Directories initialized
+2026-07-20 10:28:08,173 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job a4cd88e9-1bc7-452d-a38d-78c52cf72031, mode=te_to_en
+2026-07-20 10:28:08,174 [INFO] app.services.pipeline: Pipeline thread started for job a4cd88e9-1bc7-452d-a38d-78c52cf72031
+2026-07-20 10:28:08,174 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 10:28:09,693 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 10:28:09,694 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cuda (float16)…
+2026-07-20 10:32:24,107 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 10:32:25,889 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 10:32:25,890 [INFO] app.main: 📁 Directories initialized
+2026-07-20 10:32:53,801 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 86d09278-94a0-4490-80f3-a0b42d86c966, mode=te_to_te
+2026-07-20 10:32:53,802 [INFO] app.services.pipeline: Pipeline thread started for job 86d09278-94a0-4490-80f3-a0b42d86c966
+2026-07-20 10:32:53,802 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 10:32:54,070 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 10:32:54,071 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cpu (int8)…
+2026-07-20 10:36:17,775 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 10:36:25,374 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 10:36:25,375 [INFO] app.main: 📁 Directories initialized
+2026-07-20 10:36:39,095 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job e1b28149-a67c-4eef-ad16-16d078ad0779, mode=te_to_te
+2026-07-20 10:36:39,095 [INFO] app.services.pipeline: Pipeline thread started for job e1b28149-a67c-4eef-ad16-16d078ad0779
+2026-07-20 10:36:39,096 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 10:36:39,234 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 10:36:39,235 [INFO] app.services.transcriber: Loading Whisper model 'small' on cpu (int8)…
+2026-07-20 10:42:04,863 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-20 10:42:04,863 [INFO] app.services.pipeline: [e1b28149-a67c-4eef-ad16-16d078ad0779] 5% — Transcription started…
+2026-07-20 10:42:04,864 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\e1b28149-a67c-4eef-ad16-16d078ad0779\audio.wav (lang=te)
+2026-07-20 10:42:05,056 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 10:42:05,598 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 10:42:05,659 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 10:42:30,867 [INFO] app.services.pipeline: [e1b28149-a67c-4eef-ad16-16d078ad0779] 84% — Transcribing… 14.8s / 14.8s
+2026-07-20 10:42:30,868 [INFO] app.services.transcriber: Transcription complete: 1 segments
+2026-07-20 10:42:30,869 [INFO] app.services.pipeline: [e1b28149-a67c-4eef-ad16-16d078ad0779] 85% — Transcription done — 1 segments
+2026-07-20 10:42:30,872 [WARNING] app.services.proofreader: google-genai not installed — skipping proofreading
+2026-07-20 10:42:30,872 [INFO] app.services.pipeline: [e1b28149-a67c-4eef-ad16-16d078ad0779] 88% — Skipping translation (same language)
+2026-07-20 10:42:30,874 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\e1b28149-a67c-4eef-ad16-16d078ad0779\captions.srt (1 entries)
+2026-07-20 10:42:30,876 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\e1b28149-a67c-4eef-ad16-16d078ad0779\captions.vtt (1 entries)
+2026-07-20 10:42:30,877 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-20 10:42:37,940 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\e1b28149-a67c-4eef-ad16-16d078ad0779\output_captioned.mp4 (5.1 MB)
+2026-07-20 10:42:37,940 [INFO] app.services.pipeline: [e1b28149-a67c-4eef-ad16-16d078ad0779] ✅ Job completed successfully
+2026-07-20 10:55:40,264 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 10:55:42,142 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 10:55:42,143 [INFO] app.main: 📁 Directories initialized
+2026-07-20 10:55:48,693 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 10:55:49,743 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 10:55:49,744 [INFO] app.main: 📁 Directories initialized
+2026-07-20 10:56:00,326 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 10:56:01,376 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 10:56:01,377 [INFO] app.main: 📁 Directories initialized
+2026-07-20 10:56:05,411 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 10:56:06,464 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 10:56:06,465 [INFO] app.main: 📁 Directories initialized
+2026-07-20 10:56:13,441 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 10:56:14,489 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 10:56:14,491 [INFO] app.main: 📁 Directories initialized
+2026-07-20 10:56:31,922 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 10:56:32,965 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 10:56:32,965 [INFO] app.main: 📁 Directories initialized
+2026-07-20 10:56:40,593 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 10:56:41,648 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 10:56:41,649 [INFO] app.main: 📁 Directories initialized
+2026-07-20 10:57:24,184 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 10:57:25,213 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 10:57:25,214 [INFO] app.main: 📁 Directories initialized
+2026-07-20 10:57:43,840 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 10:57:46,805 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 10:57:46,806 [INFO] app.main: 📁 Directories initialized
+2026-07-20 10:58:07,746 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 5e83a3bd-162a-4960-9f43-dd1e2998b236, mode=te_to_te
+2026-07-20 10:58:07,748 [INFO] app.services.pipeline: Pipeline thread started for job 5e83a3bd-162a-4960-9f43-dd1e2998b236
+2026-07-20 10:58:07,748 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 10:58:08,289 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 10:58:08,289 [INFO] app.services.transcriber: Loading Whisper model 'small' on cpu (int8)…
+2026-07-20 10:58:18,192 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-20 10:58:18,192 [INFO] app.services.pipeline: [5e83a3bd-162a-4960-9f43-dd1e2998b236] 5% — Transcription started…
+2026-07-20 10:58:18,192 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\5e83a3bd-162a-4960-9f43-dd1e2998b236\audio.wav (lang=te)
+2026-07-20 10:58:18,300 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 10:58:18,705 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 10:58:18,722 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 10:58:44,375 [INFO] app.services.pipeline: [5e83a3bd-162a-4960-9f43-dd1e2998b236] 84% — Transcribing… 14.8s / 14.8s
+2026-07-20 10:58:44,376 [INFO] app.services.transcriber: Transcription complete: 1 segments
+2026-07-20 10:58:44,377 [INFO] app.services.pipeline: [5e83a3bd-162a-4960-9f43-dd1e2998b236] 85% — Transcription done — 5 segments
+2026-07-20 10:58:44,380 [WARNING] app.services.proofreader: google-genai not installed — skipping proofreading
+2026-07-20 10:58:44,380 [INFO] app.services.pipeline: [5e83a3bd-162a-4960-9f43-dd1e2998b236] 88% — Skipping translation (same language)
+2026-07-20 10:58:44,381 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\5e83a3bd-162a-4960-9f43-dd1e2998b236\captions.srt (5 entries)
+2026-07-20 10:58:44,384 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\5e83a3bd-162a-4960-9f43-dd1e2998b236\captions.vtt (5 entries)
+2026-07-20 10:58:44,385 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-20 10:58:49,586 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\5e83a3bd-162a-4960-9f43-dd1e2998b236\output_captioned.mp4 (5.2 MB)
+2026-07-20 10:58:49,587 [INFO] app.services.pipeline: [5e83a3bd-162a-4960-9f43-dd1e2998b236] ✅ Job completed successfully
+2026-07-20 10:59:30,149 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 7902dd4a-e7b5-4348-b954-f925a355267f, mode=te_to_en
+2026-07-20 10:59:30,150 [INFO] app.services.pipeline: Pipeline thread started for job 7902dd4a-e7b5-4348-b954-f925a355267f
+2026-07-20 10:59:30,151 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 10:59:30,294 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 10:59:30,294 [INFO] app.services.pipeline: [7902dd4a-e7b5-4348-b954-f925a355267f] 5% — Transcription started…
+2026-07-20 10:59:30,295 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\7902dd4a-e7b5-4348-b954-f925a355267f\audio.wav (lang=te)
+2026-07-20 10:59:30,385 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 10:59:30,424 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 10:59:30,439 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 10:59:57,499 [INFO] app.services.pipeline: [7902dd4a-e7b5-4348-b954-f925a355267f] 84% — Transcribing… 14.8s / 14.8s
+2026-07-20 10:59:57,500 [INFO] app.services.transcriber: Transcription complete: 1 segments
+2026-07-20 10:59:57,500 [INFO] app.services.pipeline: [7902dd4a-e7b5-4348-b954-f925a355267f] 85% — Transcription done — 5 segments
+2026-07-20 10:59:57,501 [WARNING] app.services.proofreader: google-genai not installed — skipping proofreading
+2026-07-20 10:59:57,501 [INFO] app.services.translator: Translating 5 segments: Telugu → English
+2026-07-20 10:59:57,501 [INFO] app.services.translator: Loading NLLB translation model 'facebook/nllb-200-distilled-600M'…
+2026-07-20 11:20:23,558 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:20:23,559 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:20:35,031 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 11:20:36,160 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:20:36,161 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:20:44,503 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 11:20:45,565 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:20:45,565 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:21:51,298 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 66ee527f-986f-49ce-85bd-0fc960dfb923, mode=te_to_te
+2026-07-20 11:21:51,299 [INFO] app.services.pipeline: Pipeline thread started for job 66ee527f-986f-49ce-85bd-0fc960dfb923
+2026-07-20 11:21:51,300 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 11:21:52,603 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 11:21:52,603 [INFO] app.services.transcriber: Loading Whisper model 'small' on cpu (int8)…
+2026-07-20 11:22:01,538 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-20 11:22:01,538 [INFO] app.services.pipeline: [66ee527f-986f-49ce-85bd-0fc960dfb923] 5% — Transcription started…
+2026-07-20 11:22:01,539 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\66ee527f-986f-49ce-85bd-0fc960dfb923\audio.wav (lang=te)
+2026-07-20 11:22:01,660 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 11:22:02,023 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 11:22:02,048 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 11:22:29,443 [INFO] app.services.pipeline: [66ee527f-986f-49ce-85bd-0fc960dfb923] 84% — Transcribing… 14.8s / 14.8s
+2026-07-20 11:22:29,444 [INFO] app.services.transcriber: Transcription complete: 1 segments
+2026-07-20 11:22:29,445 [INFO] app.services.pipeline: [66ee527f-986f-49ce-85bd-0fc960dfb923] 85% — Transcription done — 5 segments
+2026-07-20 11:22:29,448 [WARNING] app.services.proofreader: google-genai not installed — skipping proofreading
+2026-07-20 11:22:29,448 [INFO] app.services.pipeline: [66ee527f-986f-49ce-85bd-0fc960dfb923] 88% — Skipping translation (same language)
+2026-07-20 11:22:29,450 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\66ee527f-986f-49ce-85bd-0fc960dfb923\captions.srt (5 entries)
+2026-07-20 11:22:29,452 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\66ee527f-986f-49ce-85bd-0fc960dfb923\captions.vtt (5 entries)
+2026-07-20 11:22:29,454 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-20 11:22:34,663 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\66ee527f-986f-49ce-85bd-0fc960dfb923\output_captioned.mp4 (5.2 MB)
+2026-07-20 11:22:34,663 [INFO] app.services.pipeline: [66ee527f-986f-49ce-85bd-0fc960dfb923] ✅ Job completed successfully
+2026-07-20 11:22:59,585 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 11:23:38,027 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:23:38,028 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:24:22,004 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 11:24:44,602 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:24:44,603 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:25:10,885 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 11:25:12,701 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:25:12,702 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:25:16,734 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 11:25:20,201 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:25:20,202 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:32:37,908 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 11:32:46,483 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:32:46,483 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:33:57,234 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:33:57,235 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:37:15,116 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:37:15,118 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:38:07,645 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:38:07,646 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:40:32,775 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:40:32,776 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:40:50,588 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 48ff786a-5ee2-4fbc-a003-05ab97b8b6c2, mode=te_to_te
+2026-07-20 11:40:50,589 [INFO] app.services.pipeline: Pipeline thread started for job 48ff786a-5ee2-4fbc-a003-05ab97b8b6c2
+2026-07-20 11:40:50,589 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 11:40:51,874 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 11:40:51,874 [INFO] app.services.transcriber: Loading Whisper model 'small' on cpu (int8)…
+2026-07-20 11:41:06,277 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-20 11:41:06,278 [INFO] app.services.pipeline: [48ff786a-5ee2-4fbc-a003-05ab97b8b6c2] 5% — Transcription started…
+2026-07-20 11:41:06,278 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\48ff786a-5ee2-4fbc-a003-05ab97b8b6c2\audio.wav (lang=te)
+2026-07-20 11:41:06,433 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 11:41:06,850 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 11:41:06,873 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 11:41:40,486 [INFO] app.services.pipeline: [48ff786a-5ee2-4fbc-a003-05ab97b8b6c2] 84% — Transcribing… 14.8s / 14.8s
+2026-07-20 11:41:40,487 [INFO] app.services.transcriber: Transcription complete: 1 segments
+2026-07-20 11:41:40,488 [INFO] app.services.pipeline: [48ff786a-5ee2-4fbc-a003-05ab97b8b6c2] 85% — Transcription done — 5 segments
+2026-07-20 11:41:40,491 [WARNING] app.services.proofreader: google-genai not installed — skipping proofreading
+2026-07-20 11:41:40,491 [INFO] app.services.pipeline: [48ff786a-5ee2-4fbc-a003-05ab97b8b6c2] 88% — Skipping translation (same language)
+2026-07-20 11:41:40,492 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\48ff786a-5ee2-4fbc-a003-05ab97b8b6c2\captions.srt (5 entries)
+2026-07-20 11:41:40,494 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\48ff786a-5ee2-4fbc-a003-05ab97b8b6c2\captions.vtt (5 entries)
+2026-07-20 11:41:40,495 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-20 11:41:46,896 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\48ff786a-5ee2-4fbc-a003-05ab97b8b6c2\output_captioned.mp4 (5.2 MB)
+2026-07-20 11:41:46,897 [INFO] app.services.pipeline: [48ff786a-5ee2-4fbc-a003-05ab97b8b6c2] ✅ Job completed successfully
+2026-07-20 11:48:16,913 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 11:48:20,500 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:48:20,502 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:48:22,239 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:48:22,240 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:48:23,076 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 11:48:26,725 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:48:26,738 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:48:31,074 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:48:31,076 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:48:36,758 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:48:36,765 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:48:37,261 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 11:48:38,671 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:48:38,672 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:49:32,642 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 11:49:33,882 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:49:33,883 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:49:47,708 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 11:49:48,722 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:49:48,725 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:50:22,529 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 11:50:49,933 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 11:50:49,934 [INFO] app.main: 📁 Directories initialized
+2026-07-20 11:51:09,886 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job f68316c5-33ae-4448-8acc-fcd61ba79b73, mode=te_to_te
+2026-07-20 11:51:09,887 [INFO] app.services.pipeline: Pipeline thread started for job f68316c5-33ae-4448-8acc-fcd61ba79b73
+2026-07-20 11:51:09,887 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 11:51:10,249 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 11:51:10,250 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cpu (int8)…
+2026-07-20 11:51:11,669 [INFO] app.services.transcriber: Logged into Hugging Face Hub successfully.
+2026-07-20 11:51:16,899 [WARNING] huggingface_hub.file_download: Xet Storage is enabled for this repo, but the 'hf_xet' package is not installed. Falling back to regular HTTP download. For better performance, install the package with: `pip install huggingface_hub[hf_xet]` or `pip install hf_xet`
+2026-07-20 12:11:26,966 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-20 12:11:26,968 [INFO] app.services.pipeline: [f68316c5-33ae-4448-8acc-fcd61ba79b73] 5% — Transcription started…
+2026-07-20 12:11:26,969 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\f68316c5-33ae-4448-8acc-fcd61ba79b73\audio.wav (lang=te)
+2026-07-20 12:11:27,187 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 12:11:27,446 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 12:11:27,478 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 12:12:00,935 [INFO] app.services.pipeline: [f68316c5-33ae-4448-8acc-fcd61ba79b73] 84% — Transcribing… 14.8s / 14.8s
+2026-07-20 12:12:00,936 [INFO] app.services.transcriber: Transcription complete: 1 segments
+2026-07-20 12:12:00,937 [INFO] app.services.pipeline: [f68316c5-33ae-4448-8acc-fcd61ba79b73] 85% — Transcription done — 4 segments
+2026-07-20 12:12:01,369 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-20 12:12:12,264 [INFO] app.services.proofreader: Gemini proofreading complete ✓
+2026-07-20 12:12:12,265 [INFO] app.services.pipeline: [f68316c5-33ae-4448-8acc-fcd61ba79b73] 88% — Skipping translation (same language)
+2026-07-20 12:12:12,268 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\f68316c5-33ae-4448-8acc-fcd61ba79b73\captions.srt (4 entries)
+2026-07-20 12:12:12,270 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\f68316c5-33ae-4448-8acc-fcd61ba79b73\captions.vtt (4 entries)
+2026-07-20 12:12:12,272 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-20 12:12:17,949 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\f68316c5-33ae-4448-8acc-fcd61ba79b73\output_captioned.mp4 (5.2 MB)
+2026-07-20 12:12:17,950 [INFO] app.services.pipeline: [f68316c5-33ae-4448-8acc-fcd61ba79b73] ✅ Job completed successfully
+2026-07-20 12:17:04,575 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:17:07,114 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:17:07,115 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:17:12,537 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:17:13,769 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:17:13,770 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:17:18,565 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:17:20,595 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:17:20,597 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:17:57,721 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:17:58,682 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:17:58,683 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:18:16,347 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:18:19,123 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:18:19,123 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:18:33,790 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 254e418e-4d8b-40b5-a28b-91847d74042b, mode=te_to_te
+2026-07-20 12:18:33,791 [INFO] app.services.pipeline: Pipeline thread started for job 254e418e-4d8b-40b5-a28b-91847d74042b
+2026-07-20 12:18:33,791 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 12:18:34,009 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 12:18:34,009 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cpu (int8)…
+2026-07-20 12:18:35,235 [INFO] app.services.transcriber: Logged into Hugging Face Hub successfully.
+2026-07-20 12:18:47,438 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-20 12:18:47,439 [INFO] app.services.pipeline: [254e418e-4d8b-40b5-a28b-91847d74042b] 5% — Transcription started…
+2026-07-20 12:18:47,439 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\254e418e-4d8b-40b5-a28b-91847d74042b\audio.wav (lang=te)
+2026-07-20 12:18:47,563 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 12:18:47,798 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 12:18:47,828 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 12:19:24,786 [INFO] app.services.pipeline: [254e418e-4d8b-40b5-a28b-91847d74042b] 84% — Transcribing… 14.8s / 14.8s
+2026-07-20 12:19:24,788 [INFO] app.services.transcriber: Transcription complete: 1 segments
+2026-07-20 12:19:24,789 [INFO] app.services.pipeline: [254e418e-4d8b-40b5-a28b-91847d74042b] 85% — Transcription done — 4 segments
+2026-07-20 12:19:25,285 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+2026-07-20 12:19:25,286 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-20 12:19:33,734 [INFO] app.services.proofreader: Gemini proofreading output:
+హాయ్ గాయ్స్ వీడియో ఇన్ని రోజులు
+లేట్ అవ్వడానికి కారణం ఏంటంటే వాయిస్ జనరేట్
+క్యాప్షన్స్ అనే మెయిన్ వర్క్ చేస్తున్నా
+అది ఆల్మోస్ట్ కంప్లీట్ అయింది
+2026-07-20 12:19:33,736 [INFO] app.services.proofreader: Gemini proofreading complete ✓
+2026-07-20 12:19:33,737 [INFO] app.services.pipeline: [254e418e-4d8b-40b5-a28b-91847d74042b] 88% — Skipping translation (same language)
+2026-07-20 12:19:33,740 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\254e418e-4d8b-40b5-a28b-91847d74042b\captions.srt (4 entries)
+2026-07-20 12:19:33,744 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\254e418e-4d8b-40b5-a28b-91847d74042b\captions.vtt (4 entries)
+2026-07-20 12:19:33,747 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-20 12:19:39,621 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\254e418e-4d8b-40b5-a28b-91847d74042b\output_captioned.mp4 (5.2 MB)
+2026-07-20 12:19:39,621 [INFO] app.services.pipeline: [254e418e-4d8b-40b5-a28b-91847d74042b] ✅ Job completed successfully
+2026-07-20 12:25:20,042 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:25:21,801 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:25:21,802 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:25:39,988 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:25:41,099 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:25:41,100 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:25:56,717 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:25:58,976 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:25:58,977 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:26:38,755 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 0dfe50aa-e7bd-4e74-b40d-c8804e055cd5, mode=te_to_te
+2026-07-20 12:26:38,758 [INFO] app.services.pipeline: Pipeline thread started for job 0dfe50aa-e7bd-4e74-b40d-c8804e055cd5
+2026-07-20 12:26:38,758 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 12:26:38,899 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 12:26:38,899 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cpu (int8)…
+2026-07-20 12:26:40,061 [INFO] app.services.transcriber: Logged into Hugging Face Hub successfully.
+2026-07-20 12:26:55,664 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-20 12:26:55,664 [INFO] app.services.pipeline: [0dfe50aa-e7bd-4e74-b40d-c8804e055cd5] 5% — Transcription started…
+2026-07-20 12:26:55,664 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\0dfe50aa-e7bd-4e74-b40d-c8804e055cd5\audio.wav (lang=te)
+2026-07-20 12:26:55,790 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 12:26:56,098 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 12:26:56,128 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 12:27:37,151 [INFO] app.services.pipeline: [0dfe50aa-e7bd-4e74-b40d-c8804e055cd5] 84% — Transcribing… 14.8s / 14.8s
+2026-07-20 12:27:37,153 [INFO] app.services.transcriber: Transcription complete: 1 segments
+2026-07-20 12:27:37,154 [INFO] app.services.pipeline: [0dfe50aa-e7bd-4e74-b40d-c8804e055cd5] 85% — Transcription done — 4 segments
+2026-07-20 12:27:37,605 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+2026-07-20 12:27:37,606 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-20 12:31:35,018 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:31:38,502 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:31:38,503 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:31:48,926 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:31:51,367 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:31:51,368 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:31:59,607 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 5976e9de-83b1-4b79-a9f2-264fe0443810, mode=te_to_te
+2026-07-20 12:31:59,608 [INFO] app.services.pipeline: Pipeline thread started for job 5976e9de-83b1-4b79-a9f2-264fe0443810
+2026-07-20 12:31:59,609 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 12:31:59,872 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 12:31:59,873 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cpu (int8)…
+2026-07-20 12:32:01,305 [INFO] app.services.transcriber: Logged into Hugging Face Hub successfully.
+2026-07-20 12:32:16,444 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-20 12:32:16,444 [INFO] app.services.pipeline: [5976e9de-83b1-4b79-a9f2-264fe0443810] 5% — Transcription started…
+2026-07-20 12:32:16,445 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\5976e9de-83b1-4b79-a9f2-264fe0443810\audio.wav (lang=te)
+2026-07-20 12:32:16,567 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 12:32:16,838 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 12:32:16,877 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 12:32:52,509 [INFO] app.services.pipeline: [5976e9de-83b1-4b79-a9f2-264fe0443810] 84% — Transcribing… 14.8s / 14.8s
+2026-07-20 12:32:52,510 [INFO] app.services.transcriber: Transcription complete: 1 segments
+2026-07-20 12:32:52,511 [INFO] app.services.pipeline: [5976e9de-83b1-4b79-a9f2-264fe0443810] 85% — Transcription done — 4 segments
+2026-07-20 12:32:52,950 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+2026-07-20 12:32:52,951 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-20 12:33:02,226 [INFO] app.services.proofreader: Gemini proofreading output:
+హాయ్ గాయ్స్ వీడియో ఇన్ని రోజులు
+లేటవడానికి కారణం ఏంటంటే వాయిస్ జనరేట్
+క్యాప్షన్స్ మెయిన్ వర్క్ చేస్తున్నా
+అది ఆల్మోస్ట్ కంప్లీట్ అయింది
+2026-07-20 12:33:02,227 [INFO] app.services.proofreader: Gemini proofreading complete ✓
+2026-07-20 12:33:02,228 [INFO] app.services.pipeline: [5976e9de-83b1-4b79-a9f2-264fe0443810] 88% — Skipping translation (same language)
+2026-07-20 12:33:02,229 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\5976e9de-83b1-4b79-a9f2-264fe0443810\captions.srt (4 entries)
+2026-07-20 12:33:02,231 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\5976e9de-83b1-4b79-a9f2-264fe0443810\captions.vtt (4 entries)
+2026-07-20 12:33:02,232 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-20 12:33:08,214 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\5976e9de-83b1-4b79-a9f2-264fe0443810\output_captioned.mp4 (5.2 MB)
+2026-07-20 12:33:08,215 [INFO] app.services.pipeline: [5976e9de-83b1-4b79-a9f2-264fe0443810] ✅ Job completed successfully
+2026-07-20 12:35:54,698 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:35:56,460 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:35:56,461 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:38:37,787 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:38:44,640 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:38:44,640 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:39:03,505 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 93ddec59-bc7e-40b2-b1fb-ea5ef1afa1f9, mode=te_to_te
+2026-07-20 12:39:03,506 [INFO] app.services.pipeline: Pipeline thread started for job 93ddec59-bc7e-40b2-b1fb-ea5ef1afa1f9
+2026-07-20 12:39:03,507 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 12:39:03,661 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 12:39:03,662 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cpu (int8)…
+2026-07-20 12:39:04,787 [INFO] app.services.transcriber: Logged into Hugging Face Hub successfully.
+2026-07-20 12:39:21,175 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-20 12:39:21,175 [INFO] app.services.pipeline: [93ddec59-bc7e-40b2-b1fb-ea5ef1afa1f9] 5% — Transcription started…
+2026-07-20 12:39:21,176 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\93ddec59-bc7e-40b2-b1fb-ea5ef1afa1f9\audio.wav (lang=te)
+2026-07-20 12:39:21,324 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 12:39:21,602 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 12:39:21,672 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 12:39:21,673 [INFO] app.services.transcriber: Audio Duration: 14.814s
+2026-07-20 12:39:56,382 [INFO] app.services.transcriber: Raw Segment from Whisper: [0.000 --> 14.810] - ' హాయ గాఇస్ విడియో ఇన్ రోజులు లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో అదే అల్మోస్ట్ కంప్లేట్న�'
+2026-07-20 12:39:56,383 [INFO] app.services.pipeline: [93ddec59-bc7e-40b2-b1fb-ea5ef1afa1f9] 84% — Transcribing… 14.8s / 14.8s
+2026-07-20 12:39:56,384 [INFO] app.services.transcriber: Transcription complete: 1 segments
+2026-07-20 12:39:56,385 [INFO] app.services.pipeline: [93ddec59-bc7e-40b2-b1fb-ea5ef1afa1f9] 85% — Transcription done — 4 segments
+2026-07-20 12:39:56,849 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+2026-07-20 12:39:56,849 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-20 12:40:07,925 [INFO] app.services.proofreader: Gemini proofreading output:
+హాయ్ గాయ్స్ వీడియో ఇన్ని రోజులు
+లేట్ అవ్వడానికి కారణం ఏంటంటే వాయిస్ జనరేట్
+క్యాప్షన్స్ అనే మెయిన్ వర్క్ చేస్తున్నా
+అది ఆల్మోస్ట్ కంప్లీట్ అయింది
+2026-07-20 12:40:07,928 [INFO] app.services.proofreader: Gemini proofreading complete ✓
+2026-07-20 12:40:07,929 [INFO] app.services.pipeline: [93ddec59-bc7e-40b2-b1fb-ea5ef1afa1f9] 88% — Skipping translation (same language)
+2026-07-20 12:40:07,932 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\93ddec59-bc7e-40b2-b1fb-ea5ef1afa1f9\captions.srt (4 entries)
+2026-07-20 12:40:07,935 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\93ddec59-bc7e-40b2-b1fb-ea5ef1afa1f9\captions.vtt (4 entries)
+2026-07-20 12:40:07,936 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-20 12:40:13,761 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\93ddec59-bc7e-40b2-b1fb-ea5ef1afa1f9\output_captioned.mp4 (5.2 MB)
+2026-07-20 12:40:13,762 [INFO] app.services.pipeline: [93ddec59-bc7e-40b2-b1fb-ea5ef1afa1f9] ✅ Job completed successfully
+2026-07-20 12:43:12,791 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:43:14,628 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:43:14,629 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:43:18,356 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:43:19,675 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:43:19,676 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:43:49,799 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job ba548ad7-9b37-48ff-86bf-d66d7cc62ba4, mode=te_to_te
+2026-07-20 12:43:49,800 [INFO] app.services.pipeline: Pipeline thread started for job ba548ad7-9b37-48ff-86bf-d66d7cc62ba4
+2026-07-20 12:43:49,800 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 12:43:49,952 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 12:43:49,952 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cpu (int8)…
+2026-07-20 12:43:51,026 [INFO] app.services.transcriber: Logged into Hugging Face Hub successfully.
+2026-07-20 12:44:06,218 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-20 12:44:06,219 [INFO] app.services.pipeline: [ba548ad7-9b37-48ff-86bf-d66d7cc62ba4] 5% — Transcription started…
+2026-07-20 12:44:06,219 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\ba548ad7-9b37-48ff-86bf-d66d7cc62ba4\audio.wav (lang=te)
+2026-07-20 12:44:06,340 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 12:44:06,634 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 12:44:06,671 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 12:44:06,671 [INFO] app.services.transcriber: Audio Duration: 14.814s
+2026-07-20 12:44:40,069 [INFO] app.services.transcriber: Raw Segment from Whisper: [0.000 --> 14.810] - ' హాయ గాఇస్ విడియో ఇన్ రోజులు లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో అదే అల్మోస్ట్ కంప్లేట్న�'
+2026-07-20 12:44:40,069 [INFO] app.services.pipeline: [ba548ad7-9b37-48ff-86bf-d66d7cc62ba4] 84% — Transcribing… 14.8s / 14.8s
+2026-07-20 12:44:40,071 [INFO] app.services.transcriber: Transcription complete: 1 segments
+2026-07-20 12:44:40,073 [INFO] app.services.pipeline: [ba548ad7-9b37-48ff-86bf-d66d7cc62ba4] 85% — Transcription done — 4 segments
+2026-07-20 12:44:40,511 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+2026-07-20 12:44:40,512 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-20 12:44:51,450 [ERROR] app.services.proofreader: Gemini proofreading failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}} — using raw transcription
+2026-07-20 12:44:51,453 [INFO] app.services.pipeline: [ba548ad7-9b37-48ff-86bf-d66d7cc62ba4] 88% — Skipping translation (same language)
+2026-07-20 12:44:51,455 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\ba548ad7-9b37-48ff-86bf-d66d7cc62ba4\captions.srt (4 entries)
+2026-07-20 12:44:51,457 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\ba548ad7-9b37-48ff-86bf-d66d7cc62ba4\captions.vtt (4 entries)
+2026-07-20 12:44:51,459 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-20 12:44:57,301 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\ba548ad7-9b37-48ff-86bf-d66d7cc62ba4\output_captioned.mp4 (5.2 MB)
+2026-07-20 12:44:57,302 [INFO] app.services.pipeline: [ba548ad7-9b37-48ff-86bf-d66d7cc62ba4] ✅ Job completed successfully
+2026-07-20 12:44:57,302 [INFO] app.services.pipeline: [ba548ad7-9b37-48ff-86bf-d66d7cc62ba4] Keeping audio.wav for debugging in outputs folder
+2026-07-20 12:45:57,739 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:45:59,468 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:45:59,469 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:46:35,873 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 12:46:38,507 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 12:46:38,508 [INFO] app.main: 📁 Directories initialized
+2026-07-20 12:46:52,312 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 18fae4f7-83ce-4728-b880-a96b33bdf9f8, mode=te_to_te
+2026-07-20 12:46:52,313 [INFO] app.services.pipeline: Pipeline thread started for job 18fae4f7-83ce-4728-b880-a96b33bdf9f8
+2026-07-20 12:46:52,313 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 12:46:52,452 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 12:46:52,452 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cpu (int8)…
+2026-07-20 12:46:53,600 [INFO] app.services.transcriber: Logged into Hugging Face Hub successfully.
+2026-07-20 12:47:09,703 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-20 12:47:09,703 [INFO] app.services.pipeline: [18fae4f7-83ce-4728-b880-a96b33bdf9f8] 5% — Transcription started…
+2026-07-20 12:47:09,704 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\18fae4f7-83ce-4728-b880-a96b33bdf9f8\audio.wav (lang=te)
+2026-07-20 12:47:09,832 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 12:47:10,117 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 12:47:10,175 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 12:47:10,176 [INFO] app.services.transcriber: Audio Duration: 14.814s
+2026-07-20 12:47:51,039 [INFO] app.services.transcriber: Raw Segment from Whisper: [0.000 --> 14.810] - ' హాయ గాఇస్ విడియో ఇన్ రోజులు లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో అదే అల్మోస్ట్ కంప్లేట్న�'
+2026-07-20 12:47:51,039 [INFO] app.services.pipeline: [18fae4f7-83ce-4728-b880-a96b33bdf9f8] 84% — Transcribing… 14.8s / 14.8s
+2026-07-20 12:47:51,040 [INFO] app.services.transcriber: Transcription complete: 1 segments
+2026-07-20 12:47:51,042 [INFO] app.services.pipeline: [18fae4f7-83ce-4728-b880-a96b33bdf9f8] 85% — Transcription done — 4 segments
+2026-07-20 12:47:51,486 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+2026-07-20 12:47:51,487 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-20 12:48:03,167 [ERROR] app.services.proofreader: Gemini proofreading failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}} — using raw transcription
+2026-07-20 12:48:03,169 [INFO] app.services.pipeline: [18fae4f7-83ce-4728-b880-a96b33bdf9f8] 88% — Skipping translation (same language)
+2026-07-20 12:48:03,170 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\18fae4f7-83ce-4728-b880-a96b33bdf9f8\captions.srt (4 entries)
+2026-07-20 12:48:03,172 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\18fae4f7-83ce-4728-b880-a96b33bdf9f8\captions.vtt (4 entries)
+2026-07-20 12:48:03,173 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-20 12:48:08,291 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\18fae4f7-83ce-4728-b880-a96b33bdf9f8\output_captioned.mp4 (5.2 MB)
+2026-07-20 12:48:08,292 [INFO] app.services.pipeline: [18fae4f7-83ce-4728-b880-a96b33bdf9f8] ✅ Job completed successfully
+2026-07-20 12:48:08,292 [INFO] app.services.pipeline: [18fae4f7-83ce-4728-b880-a96b33bdf9f8] Keeping audio.wav for debugging in outputs folder
+2026-07-20 13:05:34,853 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 13:05:36,653 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 13:05:36,654 [INFO] app.main: 📁 Directories initialized
+2026-07-20 13:05:53,493 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 13:05:54,478 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 13:05:54,478 [INFO] app.main: 📁 Directories initialized
+2026-07-20 13:06:03,845 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 13:06:04,998 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 13:06:04,999 [INFO] app.main: 📁 Directories initialized
+2026-07-20 13:06:25,872 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 13:06:28,190 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 13:06:28,190 [INFO] app.main: 📁 Directories initialized
+2026-07-20 13:06:41,282 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 69c1174a-e4d1-44e2-8d2b-fd86d1c45f06, mode=te_to_te
+2026-07-20 13:06:41,283 [INFO] app.services.pipeline: Pipeline thread started for job 69c1174a-e4d1-44e2-8d2b-fd86d1c45f06
+2026-07-20 13:06:41,283 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 13:06:41,447 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 13:06:41,447 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cpu (int8)…
+2026-07-20 13:06:42,522 [INFO] app.services.transcriber: Logged into Hugging Face Hub successfully.
+2026-07-20 13:06:57,585 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-20 13:06:57,586 [INFO] app.services.pipeline: [69c1174a-e4d1-44e2-8d2b-fd86d1c45f06] 5% — Transcription started…
+2026-07-20 13:06:57,586 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\69c1174a-e4d1-44e2-8d2b-fd86d1c45f06\audio.wav (lang=te)
+2026-07-20 13:06:57,704 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 13:06:57,736 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 13:06:57,737 [INFO] app.services.transcriber: Audio Duration: 14.814s
+2026-07-20 13:07:40,654 [INFO] app.services.transcriber: Raw Segment from Whisper: [0.000 --> 10.800] - ' హాయ గాఇస్ విడియో ఇన్ రోజులు లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో అదే అల్మోస్ట్ కంప్లేట్న�'
+2026-07-20 13:07:40,654 [INFO] app.services.pipeline: [69c1174a-e4d1-44e2-8d2b-fd86d1c45f06] 63% — Transcribing… 10.8s / 14.8s
+2026-07-20 13:08:12,294 [INFO] app.services.transcriber: Raw Segment from Whisper: [10.800 --> 14.140] - ' వాస్ని రంతా చ్వదు అందే క్రిటుగావాస్ నేన్ రంనదాంతే'
+2026-07-20 13:08:12,294 [INFO] app.services.pipeline: [69c1174a-e4d1-44e2-8d2b-fd86d1c45f06] 81% — Transcribing… 14.1s / 14.8s
+2026-07-20 13:08:12,295 [INFO] app.services.transcriber: Transcription complete: 2 segments
+2026-07-20 13:08:12,299 [INFO] app.services.pipeline: [69c1174a-e4d1-44e2-8d2b-fd86d1c45f06] 85% — Transcription done — 6 segments
+2026-07-20 13:08:12,749 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+వాస్ని రంతా చ్వదు అందే క్రిటుగావాస్
+నేన్ రంనదాంతే
+2026-07-20 13:08:12,751 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-20 13:08:24,516 [ERROR] app.services.proofreader: Gemini proofreading failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}} — using raw transcription
+2026-07-20 13:08:24,522 [INFO] app.services.pipeline: [69c1174a-e4d1-44e2-8d2b-fd86d1c45f06] 88% — Skipping translation (same language)
+2026-07-20 13:08:24,525 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\69c1174a-e4d1-44e2-8d2b-fd86d1c45f06\captions.srt (6 entries)
+2026-07-20 13:08:24,531 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\69c1174a-e4d1-44e2-8d2b-fd86d1c45f06\captions.vtt (6 entries)
+2026-07-20 13:08:24,533 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-20 13:08:30,273 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\69c1174a-e4d1-44e2-8d2b-fd86d1c45f06\output_captioned.mp4 (5.2 MB)
+2026-07-20 13:08:30,273 [INFO] app.services.pipeline: [69c1174a-e4d1-44e2-8d2b-fd86d1c45f06] ✅ Job completed successfully
+2026-07-20 13:08:30,274 [INFO] app.services.pipeline: [69c1174a-e4d1-44e2-8d2b-fd86d1c45f06] Keeping audio.wav for debugging in outputs folder
+2026-07-20 13:41:48,269 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 13:41:48,270 [INFO] app.main: 📁 Directories initialized
+2026-07-20 13:41:59,285 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 2cf5e7ef-5d33-4aa7-8b6c-3108e6b245a4, mode=te_to_te
+2026-07-20 13:41:59,286 [INFO] app.services.pipeline: Pipeline thread started for job 2cf5e7ef-5d33-4aa7-8b6c-3108e6b245a4
+2026-07-20 13:41:59,286 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 13:41:59,545 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 13:41:59,546 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cpu (int8)…
+2026-07-20 13:42:00,786 [INFO] app.services.transcriber: Logged into Hugging Face Hub successfully.
+2026-07-20 13:42:18,120 [WARNING] app.services.transcriber: Failed to load Whisper on cpu (int8): mkl_malloc: failed to allocate memory. Falling back to CPU (int8)...
+2026-07-20 13:42:29,885 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-20 13:42:29,886 [INFO] app.services.pipeline: [2cf5e7ef-5d33-4aa7-8b6c-3108e6b245a4] 5% — Transcription started…
+2026-07-20 13:42:29,886 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\2cf5e7ef-5d33-4aa7-8b6c-3108e6b245a4\audio.wav (lang=te)
+2026-07-20 13:42:30,264 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 13:42:30,583 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 13:42:30,621 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 13:42:30,622 [INFO] app.services.transcriber: Audio Duration: 14.814s
+2026-07-20 13:42:55,808 [INFO] app.services.transcriber: Raw Segment from Whisper: [0.000 --> 10.800] - ' హాయ గాఇస్ విడియో ఇన్ రోజులు లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో అదే అల్మోస్ట్ కంప్లేట్న�'
+2026-07-20 13:42:55,809 [INFO] app.services.pipeline: [2cf5e7ef-5d33-4aa7-8b6c-3108e6b245a4] 63% — Transcribing… 10.8s / 14.8s
+2026-07-20 13:43:29,703 [INFO] app.services.transcriber: Raw Segment from Whisper: [11.740 --> 14.140] - ' చ్వద్ధము అందే క్రేటు గవాస్ నిండాన్నాగే'
+2026-07-20 13:43:29,703 [INFO] app.services.pipeline: [2cf5e7ef-5d33-4aa7-8b6c-3108e6b245a4] 81% — Transcribing… 14.1s / 14.8s
+2026-07-20 13:43:29,704 [INFO] app.services.transcriber: Transcription complete: 2 segments
+2026-07-20 13:43:29,708 [INFO] app.services.pipeline: [2cf5e7ef-5d33-4aa7-8b6c-3108e6b245a4] 85% — Transcription done — 5 segments
+2026-07-20 13:43:30,326 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+చ్వద్ధము అందే క్రేటు గవాస్ నిండాన్నాగే
+2026-07-20 13:43:30,328 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-20 13:43:47,341 [INFO] app.services.proofreader: Gemini proofreading output:
+హాయ్ గాయ్స్ వీడియో ఇన్ని రోజులు
+లేట్ అవ్వడానికి కారణం ఏంటంటే వాయిస్ జనరేట్
+క్యాప్షన్స్ మీదే మెయిన్ వర్క్ చేస్తున్నా
+అది ఆల్మోస్ట్ కంప్లీట్ అయింది
+చూద్దాము అది క్రియేట్ చేసిన వాయిస్ ఎలా ఉందో
+2026-07-20 13:43:47,344 [INFO] app.services.proofreader: Gemini proofreading complete ✓
+2026-07-20 13:43:47,344 [INFO] app.services.pipeline: [2cf5e7ef-5d33-4aa7-8b6c-3108e6b245a4] 88% — Skipping translation (same language)
+2026-07-20 13:43:47,346 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\2cf5e7ef-5d33-4aa7-8b6c-3108e6b245a4\captions.srt (5 entries)
+2026-07-20 13:43:47,347 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\2cf5e7ef-5d33-4aa7-8b6c-3108e6b245a4\captions.vtt (5 entries)
+2026-07-20 13:43:47,349 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-20 13:43:52,642 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\2cf5e7ef-5d33-4aa7-8b6c-3108e6b245a4\output_captioned.mp4 (5.2 MB)
+2026-07-20 13:43:52,642 [INFO] app.services.pipeline: [2cf5e7ef-5d33-4aa7-8b6c-3108e6b245a4] ✅ Job completed successfully
+2026-07-20 13:43:52,643 [INFO] app.services.pipeline: [2cf5e7ef-5d33-4aa7-8b6c-3108e6b245a4] Keeping audio.wav for debugging in outputs folder
+2026-07-20 13:45:13,718 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 13:45:16,000 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 13:45:16,001 [INFO] app.main: 📁 Directories initialized
+2026-07-20 13:46:05,577 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-20 13:46:08,203 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-20 13:46:08,204 [INFO] app.main: 📁 Directories initialized
+2026-07-20 13:46:23,584 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 8b1e96c4-cb05-47ce-b274-fe08c6ca2146, mode=te_to_te
+2026-07-20 13:46:23,585 [INFO] app.services.pipeline: Pipeline thread started for job 8b1e96c4-cb05-47ce-b274-fe08c6ca2146
+2026-07-20 13:46:23,585 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 13:46:23,743 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 13:46:23,744 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cpu (int8)…
+2026-07-20 13:46:24,935 [INFO] app.services.transcriber: Logged into Hugging Face Hub successfully.
+2026-07-20 13:46:42,038 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-20 13:46:42,038 [INFO] app.services.pipeline: [8b1e96c4-cb05-47ce-b274-fe08c6ca2146] 5% — Transcription started…
+2026-07-20 13:46:42,038 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\8b1e96c4-cb05-47ce-b274-fe08c6ca2146\audio.wav (lang=te)
+2026-07-20 13:46:42,174 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 13:46:42,415 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 13:46:42,452 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 13:46:42,453 [INFO] app.services.transcriber: Audio Duration: 14.814s
+2026-07-20 13:47:18,295 [INFO] app.services.transcriber: Raw Segment from Whisper: [0.000 --> 10.800] - ' హాయ గాఇస్ విడియో ఇన్ రోజులు లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో అదే అల్మోస్ట్ కంప్లేట్న�'
+2026-07-20 13:47:18,296 [INFO] app.services.pipeline: [8b1e96c4-cb05-47ce-b274-fe08c6ca2146] 63% — Transcribing… 10.8s / 14.8s
+2026-07-20 13:48:00,632 [INFO] app.services.transcriber: Raw Segment from Whisper: [10.800 --> 14.140] - ' దాంతా చ్వదు ఆందే క్రిటు గవాస్నేం డాందాగే'
+2026-07-20 13:48:00,632 [INFO] app.services.pipeline: [8b1e96c4-cb05-47ce-b274-fe08c6ca2146] 81% — Transcribing… 14.1s / 14.8s
+2026-07-20 13:48:00,633 [INFO] app.services.transcriber: Transcription complete: 2 segments
+2026-07-20 13:48:00,638 [INFO] app.services.pipeline: [8b1e96c4-cb05-47ce-b274-fe08c6ca2146] 85% — Transcription done — 5 segments
+2026-07-20 13:48:01,149 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+దాంతా చ్వదు ఆందే క్రిటు గవాస్నేం డాందాగే
+2026-07-20 13:48:01,151 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-20 13:48:11,890 [ERROR] app.services.proofreader: Gemini proofreading failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}} — using raw transcription
+2026-07-20 13:48:11,896 [INFO] app.services.pipeline: [8b1e96c4-cb05-47ce-b274-fe08c6ca2146] 88% — Skipping translation (same language)
+2026-07-20 13:48:11,899 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\8b1e96c4-cb05-47ce-b274-fe08c6ca2146\captions.srt (5 entries)
+2026-07-20 13:48:11,903 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\8b1e96c4-cb05-47ce-b274-fe08c6ca2146\captions.vtt (5 entries)
+2026-07-20 13:48:11,904 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-20 13:48:16,879 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\8b1e96c4-cb05-47ce-b274-fe08c6ca2146\output_captioned.mp4 (5.2 MB)
+2026-07-20 13:48:16,879 [INFO] app.services.pipeline: [8b1e96c4-cb05-47ce-b274-fe08c6ca2146] ✅ Job completed successfully
+2026-07-20 13:48:16,880 [INFO] app.services.pipeline: [8b1e96c4-cb05-47ce-b274-fe08c6ca2146] Keeping audio.wav for debugging in outputs folder
+2026-07-20 13:49:14,860 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 939333c7-f14d-46fa-ba34-d2879c22fdde, mode=te_to_te
+2026-07-20 13:49:14,861 [INFO] app.services.pipeline: Pipeline thread started for job 939333c7-f14d-46fa-ba34-d2879c22fdde
+2026-07-20 13:49:14,861 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-20 13:49:15,117 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-20 13:49:15,117 [INFO] app.services.pipeline: [939333c7-f14d-46fa-ba34-d2879c22fdde] 5% — Transcription started…
+2026-07-20 13:49:15,117 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\939333c7-f14d-46fa-ba34-d2879c22fdde\audio.wav (lang=te)
+2026-07-20 13:49:15,229 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-20 13:49:15,263 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-20 13:49:15,282 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-20 13:49:15,283 [INFO] app.services.transcriber: Audio Duration: 14.814s
+2026-07-20 13:49:40,732 [INFO] app.services.transcriber: Raw Segment from Whisper: [0.000 --> 10.800] - ' హాయ గాఇస్ విడియో ఇన్ రోజులు లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో అదే అల్మోస్ట్ కంప్లేట్న�'
+2026-07-20 13:49:40,733 [INFO] app.services.pipeline: [939333c7-f14d-46fa-ba34-d2879c22fdde] 63% — Transcribing… 10.8s / 14.8s
+2026-07-20 13:50:20,517 [INFO] app.services.transcriber: Raw Segment from Whisper: [10.800 --> 14.140] - ' చ్వదా ఎందే క్రిటగావాస్ నేండానాది'
+2026-07-20 13:50:20,517 [INFO] app.services.pipeline: [939333c7-f14d-46fa-ba34-d2879c22fdde] 81% — Transcribing… 14.1s / 14.8s
+2026-07-20 13:50:20,518 [INFO] app.services.transcriber: Transcription complete: 2 segments
+2026-07-20 13:50:20,521 [INFO] app.services.pipeline: [939333c7-f14d-46fa-ba34-d2879c22fdde] 85% — Transcription done — 5 segments
+2026-07-20 13:50:20,522 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+చ్వదా ఎందే క్రిటగావాస్ నేండానాది
+2026-07-20 13:50:20,524 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-20 13:50:30,400 [INFO] app.services.proofreader: Gemini proofreading output:
+హాయ్ గాయ్స్ వీడియో ఇన్ని రోజులు
+లేటవడానికి కారణం ఏంటంటే వాయిస్ జనరేట్
+క్యాప్షన్స్ మెయిన్ వర్క్ చేస్తున్నా
+అది ఆల్మోస్ట్ కంప్లీట్ అయింది
+చూద్దాం ఎంత క్రియేటివ్ గా ఉందో అనేది
+2026-07-20 13:50:30,403 [INFO] app.services.proofreader: Gemini proofreading complete ✓
+2026-07-20 13:50:30,404 [INFO] app.services.pipeline: [939333c7-f14d-46fa-ba34-d2879c22fdde] 88% — Skipping translation (same language)
+2026-07-20 13:50:30,404 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\939333c7-f14d-46fa-ba34-d2879c22fdde\captions.srt (5 entries)
+2026-07-20 13:50:30,406 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\939333c7-f14d-46fa-ba34-d2879c22fdde\captions.vtt (5 entries)
+2026-07-20 13:50:30,407 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-20 13:50:36,208 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\939333c7-f14d-46fa-ba34-d2879c22fdde\output_captioned.mp4 (5.2 MB)
+2026-07-20 13:50:36,209 [INFO] app.services.pipeline: [939333c7-f14d-46fa-ba34-d2879c22fdde] ✅ Job completed successfully
+2026-07-20 13:50:36,209 [INFO] app.services.pipeline: [939333c7-f14d-46fa-ba34-d2879c22fdde] Keeping audio.wav for debugging in outputs folder
+2026-07-25 20:02:27,407 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-25 20:02:27,409 [INFO] app.main: 📁 Directories initialized
+2026-07-25 20:20:50,216 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-25 20:20:50,217 [INFO] app.main: 📁 Directories initialized
+2026-07-25 20:21:17,066 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 673c96e4-bfa2-431b-a2d1-9f904651f2e3, mode=te_to_en
+2026-07-25 20:21:17,067 [INFO] app.services.pipeline: Pipeline thread started for job 673c96e4-bfa2-431b-a2d1-9f904651f2e3
+2026-07-25 20:21:17,067 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-25 20:21:17,754 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-25 20:21:17,755 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cpu (int8)…
+2026-07-25 20:21:19,231 [INFO] app.services.transcriber: Logged into Hugging Face Hub successfully.
+2026-07-25 20:21:47,663 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-25 20:21:47,665 [INFO] app.services.pipeline: [673c96e4-bfa2-431b-a2d1-9f904651f2e3] 5% — Transcription started…
+2026-07-25 20:21:47,666 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\673c96e4-bfa2-431b-a2d1-9f904651f2e3\audio.wav (lang=te)
+2026-07-25 20:21:48,096 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-25 20:21:48,675 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-25 20:21:48,714 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-25 20:21:48,715 [INFO] app.services.transcriber: Audio Duration: 14.814s
+2026-07-25 20:22:16,836 [INFO] app.services.transcriber: Raw Segment from Whisper: [0.000 --> 10.800] - ' హాయ గాఇస్ విడియో ఇన్ రోజులు లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో అదే అల్మోస్ట్ కంప్లేట్న�'
+2026-07-25 20:22:16,837 [INFO] app.services.pipeline: [673c96e4-bfa2-431b-a2d1-9f904651f2e3] 63% — Transcribing… 10.8s / 14.8s
+2026-07-25 20:22:48,448 [INFO] app.services.transcriber: Raw Segment from Whisper: [10.800 --> 14.200] - ' కిర్యటుగావాస్ నిండాన్నాదా చ్వద్ మాందే క్రిటుగావాస్ నిండాన్నాదాదా'
+2026-07-25 20:22:48,448 [INFO] app.services.pipeline: [673c96e4-bfa2-431b-a2d1-9f904651f2e3] 81% — Transcribing… 14.2s / 14.8s
+2026-07-25 20:22:48,449 [INFO] app.services.transcriber: Transcription complete: 2 segments
+2026-07-25 20:22:48,451 [INFO] app.services.pipeline: [673c96e4-bfa2-431b-a2d1-9f904651f2e3] 85% — Transcription done — 5 segments
+2026-07-25 20:22:49,056 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+కిర్యటుగావాస్ నిండాన్నాదా చ్వద్ మాందే క్రిటుగావాస్ నిండాన్నాదాదా
+2026-07-25 20:22:49,057 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-25 20:23:03,740 [INFO] app.services.proofreader: Gemini proofreading output:
+హాయ్ గాయ్స్, వీడియో ఇన్ని రోజులు
+లేట్ అవ్వడానికి కారణం ఏంటంటే వాయిస్ జనరేట్
+క్యాప్షనింగ్ మీద నేను వర్క్ చేస్తున్నా
+అది ఆల్మోస్ట్ కంప్లీట్ అయింది
+క్రియేటివ్ గా ఉందో చూద్దాం అని క్రియేటివ్ గా ఉందో
+2026-07-25 20:23:03,744 [INFO] app.services.proofreader: Gemini proofreading complete ✓
+2026-07-25 20:23:03,745 [INFO] app.services.proofreader: Gemini translation input (Telugu -> English):
+హాయ్ గాయ్స్, వీడియో ఇన్ని రోజులు
+లేట్ అవ్వడానికి కారణం ఏంటంటే వాయిస్ జనరేట్
+క్యాప్షనింగ్ మీద నేను వర్క్ చేస్తున్నా
+అది ఆల్మోస్ట్ కంప్లీట్ అయింది
+క్రియేటివ్ గా ఉందో చూద్దాం అని క్రియేటివ్ గా ఉందో
+2026-07-25 20:23:03,751 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-25 20:23:12,593 [INFO] app.services.proofreader: Gemini translation output:
+Hi guys, the reason why the video for so many days
+got late is that I'm working on voice-generated
+captioning
+That is almost complete
+to see if it looks creative, whether it's creative
+2026-07-25 20:23:12,597 [INFO] app.services.proofreader: Gemini translation (Telugu -> English) complete ✓
+2026-07-25 20:23:12,598 [INFO] app.services.pipeline: [673c96e4-bfa2-431b-a2d1-9f904651f2e3] 80% — Translation complete
+2026-07-25 20:23:12,602 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\673c96e4-bfa2-431b-a2d1-9f904651f2e3\captions.srt (5 entries)
+2026-07-25 20:23:12,607 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\673c96e4-bfa2-431b-a2d1-9f904651f2e3\captions.vtt (5 entries)
+2026-07-25 20:23:12,651 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-25 20:23:17,859 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\673c96e4-bfa2-431b-a2d1-9f904651f2e3\output_captioned.mp4 (5.4 MB)
+2026-07-25 20:23:17,860 [INFO] app.services.pipeline: [673c96e4-bfa2-431b-a2d1-9f904651f2e3] ✅ Job completed successfully
+2026-07-25 20:23:17,860 [INFO] app.services.pipeline: [673c96e4-bfa2-431b-a2d1-9f904651f2e3] Keeping audio.wav for debugging in outputs folder
+2026-07-25 20:25:45,268 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job fd887466-857e-42dd-96c4-a18589d80ced, mode=te_to_en
+2026-07-25 20:25:45,269 [INFO] app.services.pipeline: Pipeline thread started for job fd887466-857e-42dd-96c4-a18589d80ced
+2026-07-25 20:25:45,270 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-25 20:25:45,451 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-25 20:25:45,451 [INFO] app.services.pipeline: [fd887466-857e-42dd-96c4-a18589d80ced] 5% — Transcription started…
+2026-07-25 20:25:45,451 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\fd887466-857e-42dd-96c4-a18589d80ced\audio.wav (lang=te)
+2026-07-25 20:25:45,553 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-25 20:25:45,591 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-25 20:25:45,613 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-25 20:25:45,614 [INFO] app.services.transcriber: Audio Duration: 14.814s
+2026-07-25 20:26:14,619 [INFO] app.services.transcriber: Raw Segment from Whisper: [0.000 --> 10.800] - ' హాయ గాఇస్ విడియో ఇన్ రోజులు లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో అదే అల్మోస్ట్ కంప్లేట్న�'
+2026-07-25 20:26:14,619 [INFO] app.services.pipeline: [fd887466-857e-42dd-96c4-a18589d80ced] 63% — Transcribing… 10.8s / 14.8s
+2026-07-25 20:26:53,454 [INFO] app.services.transcriber: Raw Segment from Whisper: [10.800 --> 14.160] - ' నిరంతా చ్వధు ఆందే క్రిటగవాస్ నింటానాగి'
+2026-07-25 20:26:53,455 [INFO] app.services.pipeline: [fd887466-857e-42dd-96c4-a18589d80ced] 81% — Transcribing… 14.2s / 14.8s
+2026-07-25 20:26:53,456 [INFO] app.services.transcriber: Transcription complete: 2 segments
+2026-07-25 20:26:53,457 [INFO] app.services.pipeline: [fd887466-857e-42dd-96c4-a18589d80ced] 85% — Transcription done — 5 segments
+2026-07-25 20:26:53,457 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+నిరంతా చ్వధు ఆందే క్రిటగవాస్ నింటానాగి
+2026-07-25 20:26:53,458 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-25 20:27:04,980 [INFO] app.services.proofreader: Gemini proofreading output:
+హాయ్ గాయ్స్, వీడియో ఇన్ని రోజులు
+లేట్ అవ్వడానికి కారణం ఏంటంటే వాయిస్ జనరేట్
+క్యాప్షన్ మీద నేను వర్క్ చేస్తున్నాను
+అది ఆల్మోస్ట్ కంప్లీట్ అయింది
+మీరంతా చూస్తూ ఉండండి, కృతజ్ఞతలు, ఉంటానండి
+2026-07-25 20:27:04,981 [INFO] app.services.proofreader: Gemini proofreading complete ✓
+2026-07-25 20:27:04,981 [INFO] app.services.proofreader: Gemini translation input (Telugu -> English):
+హాయ్ గాయ్స్, వీడియో ఇన్ని రోజులు
+లేట్ అవ్వడానికి కారణం ఏంటంటే వాయిస్ జనరేట్
+క్యాప్షన్ మీద నేను వర్క్ చేస్తున్నాను
+అది ఆల్మోస్ట్ కంప్లీట్ అయింది
+మీరంతా చూస్తూ ఉండండి, కృతజ్ఞతలు, ఉంటానండి
+2026-07-25 20:27:04,982 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-25 20:27:14,037 [INFO] app.services.proofreader: Gemini translation output:
+Hi guys, the reason the video was delayed for so many days
+is that I am working on voice-generated
+captions.
+It is almost complete.
+Keep watching, everyone. Thank you, bye.
+2026-07-25 20:27:14,038 [INFO] app.services.proofreader: Gemini translation (Telugu -> English) complete ✓
+2026-07-25 20:27:14,038 [INFO] app.services.pipeline: [fd887466-857e-42dd-96c4-a18589d80ced] 80% — Translation complete
+2026-07-25 20:27:14,041 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\fd887466-857e-42dd-96c4-a18589d80ced\captions.srt (5 entries)
+2026-07-25 20:27:14,042 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\fd887466-857e-42dd-96c4-a18589d80ced\captions.vtt (5 entries)
+2026-07-25 20:27:14,060 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-25 20:27:19,001 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\fd887466-857e-42dd-96c4-a18589d80ced\output_captioned.mp4 (5.3 MB)
+2026-07-25 20:27:19,001 [INFO] app.services.pipeline: [fd887466-857e-42dd-96c4-a18589d80ced] ✅ Job completed successfully
+2026-07-25 20:27:19,001 [INFO] app.services.pipeline: [fd887466-857e-42dd-96c4-a18589d80ced] Keeping audio.wav for debugging in outputs folder
+2026-07-25 20:49:23,794 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-25 20:49:26,243 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-25 20:49:26,243 [INFO] app.main: 📁 Directories initialized
+2026-07-25 20:50:31,001 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-25 20:50:34,759 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-25 20:50:34,760 [INFO] app.main: 📁 Directories initialized
+2026-07-25 20:54:05,679 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-25 20:54:06,673 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-25 20:54:06,674 [INFO] app.main: 📁 Directories initialized
+2026-07-25 20:54:07,847 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-25 20:54:07,848 [INFO] app.main: 📁 Directories initialized
+2026-07-25 20:55:33,737 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-25 20:55:34,706 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-25 20:55:34,707 [INFO] app.main: 📁 Directories initialized
+2026-07-25 20:55:35,781 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-25 20:55:35,781 [INFO] app.main: 📁 Directories initialized
+2026-07-25 21:00:33,674 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-25 21:00:34,683 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-25 21:00:34,684 [INFO] app.main: 📁 Directories initialized
+2026-07-25 21:00:35,778 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-25 21:00:35,779 [INFO] app.main: 📁 Directories initialized
+2026-07-25 21:01:52,472 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-25 21:01:57,928 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-25 21:01:57,929 [INFO] app.main: 📁 Directories initialized
+2026-07-25 21:03:13,835 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job a4c9819a-c904-41b0-a2dd-1d53574d9465, mode=te_to_te
+2026-07-25 21:03:13,836 [INFO] app.services.pipeline: Pipeline thread started for job a4c9819a-c904-41b0-a2dd-1d53574d9465
+2026-07-25 21:03:13,837 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-25 21:03:14,303 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-25 21:03:14,303 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cpu (int8)…
+2026-07-25 21:03:15,541 [INFO] app.services.transcriber: Logged into Hugging Face Hub successfully.
+2026-07-25 21:03:32,664 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-25 21:03:32,664 [INFO] app.services.pipeline: [a4c9819a-c904-41b0-a2dd-1d53574d9465] 5% — Transcription started…
+2026-07-25 21:03:32,664 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\a4c9819a-c904-41b0-a2dd-1d53574d9465\audio.wav (lang=te)
+2026-07-25 21:03:32,844 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-25 21:03:33,073 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-25 21:03:33,108 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-25 21:03:33,108 [INFO] app.services.transcriber: Audio Duration: 14.814s
+2026-07-25 21:03:58,728 [INFO] app.services.transcriber: Raw Segment from Whisper: [0.000 --> 10.800] - ' హాయ గాఇస్ విడియో ఇన్ రోజులు లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో అదే అల్మోస్ట్ కంప్లేట్న�'
+2026-07-25 21:03:58,729 [INFO] app.services.pipeline: [a4c9819a-c904-41b0-a2dd-1d53574d9465] 63% — Transcribing… 10.8s / 14.8s
+2026-07-25 21:04:35,029 [INFO] app.services.transcriber: Raw Segment from Whisper: [11.780 --> 14.160] - ' చ్వదం అందే క్ రేటు కవాస్ నేం డాన్నదాగి'
+2026-07-25 21:04:35,029 [INFO] app.services.pipeline: [a4c9819a-c904-41b0-a2dd-1d53574d9465] 81% — Transcribing… 14.2s / 14.8s
+2026-07-25 21:04:35,031 [INFO] app.services.transcriber: Transcription complete: 2 segments
+2026-07-25 21:04:35,033 [INFO] app.services.pipeline: [a4c9819a-c904-41b0-a2dd-1d53574d9465] 85% — Transcription done — 6 segments
+2026-07-25 21:04:35,471 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+చ్వదం అందే క్ రేటు కవాస్
+నేం డాన్నదాగి
+2026-07-25 21:04:35,472 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-25 21:04:46,951 [INFO] app.services.proofreader: Gemini proofreading output:
+హాయ్ గాయ్స్ వీడియో ఇన్ని రోజులు
+లేటవ్వడానికి కారణం ఏంటంటే వాయిస్ జనరేట్
+క్యాప్షన్ల మీద వర్క్ చేస్తున్నా
+అది ఆల్మోస్ట్ కంప్లీట్ అయింది
+చూద్దాం అది ఎంత కరెక్ట్ గా వస్తుందో
+నేను దాన్ని వాడి
+2026-07-25 21:04:46,952 [INFO] app.services.proofreader: Gemini proofreading complete ✓
+2026-07-25 21:04:46,953 [INFO] app.services.pipeline: [a4c9819a-c904-41b0-a2dd-1d53574d9465] 88% — Skipping translation (same language)
+2026-07-25 21:04:46,954 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\a4c9819a-c904-41b0-a2dd-1d53574d9465\captions.srt (6 entries)
+2026-07-25 21:04:46,955 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\a4c9819a-c904-41b0-a2dd-1d53574d9465\captions.vtt (6 entries)
+2026-07-25 21:04:46,979 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-25 21:04:52,075 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\a4c9819a-c904-41b0-a2dd-1d53574d9465\output_captioned.mp4 (5.3 MB)
+2026-07-25 21:04:52,075 [INFO] app.services.pipeline: [a4c9819a-c904-41b0-a2dd-1d53574d9465] ✅ Job completed successfully
+2026-07-25 21:04:52,076 [INFO] app.services.pipeline: [a4c9819a-c904-41b0-a2dd-1d53574d9465] Keeping audio.wav for debugging in outputs folder
+2026-07-25 21:06:32,238 [INFO] app.main: 🛑 Shutting down Video Captioner API...
