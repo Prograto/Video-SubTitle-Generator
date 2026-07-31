@@ -57,6 +57,7 @@ class Settings(BaseSettings):
     # ── Gemini (optional ASR proofreading) ───────────────────────
     # Set GOOGLE_API_KEY env-var to enable Gemini proofreading
     GOOGLE_API_KEY: str = ""
+    SKIP_GEMINI_ON_RENDER: bool = True
 
     # ── File limits ──────────────────────────────────────────────
     MAX_UPLOAD_SIZE_MB: int = 2000          # 2 GB

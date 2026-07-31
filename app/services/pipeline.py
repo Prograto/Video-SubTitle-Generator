@@ -105,13 +105,15 @@ def process_video(job_id: str, video_path: str, caption_mode: str, appearance: d
             raise ValueError("No speech detected in the uploaded video.")
 
         # ── Step 3: Proofread ──────────────────
-        if speech_lang == "Telugu":
+        gemini_allowed = bool(settings.GOOGLE_API_KEY) and not settings.SKIP_GEMINI_ON_RENDER
+
+        if speech_lang == "Telugu" and gemini_allowed:
             _current_status[0] = JobStatus.CORRECTING
             task_manager.set_status(
                 job_id, JobStatus.CORRECTING, "Proofreading Telugu transcription…", 30
             )
             segments = proofread_telugu(segments)
-        elif speech_lang == "English":
+        elif speech_lang == "English" and gemini_allowed:
             _current_status[0] = JobStatus.CORRECTING
             task_manager.set_status(
                 job_id, JobStatus.CORRECTING, "Proofreading English transcription…", 30
@@ -127,7 +129,7 @@ def process_video(job_id: str, video_path: str, caption_mode: str, appearance: d
             segments = romanize_telugu(segments)
 
         # ── Step 4: Translate if needed ──────────────────────────
-        if needs_translation:
+        if needs_translation and gemini_allowed:
             _current_status[0] = JobStatus.TRANSLATING
             task_manager.set_status(
                 job_id, JobStatus.TRANSLATING,
@@ -139,6 +141,8 @@ def process_video(job_id: str, video_path: str, caption_mode: str, appearance: d
                 target_lang=output_lang,
             )
             progress(80, "Translation complete")
+        elif needs_translation:
+            progress(88, "Skipping translation on this deployment")
         else:
             progress(88, "Skipping translation (same language)")
 
