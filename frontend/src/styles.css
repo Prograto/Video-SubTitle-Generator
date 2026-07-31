@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-950 text-slate-50 antialiased;
+  font-family: Inter, system-ui, sans-serif;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(124,108,255,.18), transparent 25%),
+    radial-gradient(circle at 80% 10%, rgba(41,215,255,.12), transparent 22%),
+    radial-gradient(circle at 50% 80%, rgba(124,108,255,.12), transparent 24%),
+    #07111f;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148,163,184,.35) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(148,163,184,.25);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}

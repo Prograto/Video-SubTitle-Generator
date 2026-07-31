@@ -798,3 +798,101 @@ Keep watching, everyone. Thank you, bye.
 2026-07-25 21:04:52,075 [INFO] app.services.pipeline: [a4c9819a-c904-41b0-a2dd-1d53574d9465] ✅ Job completed successfully
 2026-07-25 21:04:52,076 [INFO] app.services.pipeline: [a4c9819a-c904-41b0-a2dd-1d53574d9465] Keeping audio.wav for debugging in outputs folder
 2026-07-25 21:06:32,238 [INFO] app.main: 🛑 Shutting down Video Captioner API...
+2026-07-25 21:50:05,100 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-25 21:50:05,101 [INFO] app.main: 📁 Directories initialized
+2026-07-31 11:57:40,712 [INFO] app.main: 🚀 Starting Video Captioner API...
+2026-07-31 11:57:40,714 [INFO] app.main: 📁 Directories initialized
+2026-07-31 11:59:30,540 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job 54d91e0e-64b7-4a31-971f-0c07779da424, mode=te_to_te
+2026-07-31 11:59:30,541 [INFO] app.services.pipeline: Pipeline thread started for job 54d91e0e-64b7-4a31-971f-0c07779da424
+2026-07-31 11:59:30,542 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-31 11:59:31,730 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-31 11:59:31,730 [INFO] app.services.transcriber: Loading Whisper model 'large-v3-turbo' on cuda (float16)…
+2026-07-31 11:59:33,954 [INFO] app.services.transcriber: Logged into Hugging Face Hub successfully.
+2026-07-31 11:59:48,508 [WARNING] app.services.transcriber: Failed to load Whisper on cuda (float16): CUDA failed with error CUDA driver version is insufficient for CUDA runtime version. Falling back to CPU (int8)...
+2026-07-31 12:00:16,749 [INFO] app.services.transcriber: Whisper model loaded ✓
+2026-07-31 12:00:16,758 [INFO] app.services.pipeline: [54d91e0e-64b7-4a31-971f-0c07779da424] 5% — Transcription started…
+2026-07-31 12:00:16,761 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\54d91e0e-64b7-4a31-971f-0c07779da424\audio.wav (lang=te)
+2026-07-31 12:00:17,902 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-31 12:00:18,586 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-31 12:00:18,663 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-31 12:00:18,664 [INFO] app.services.transcriber: Audio Duration: 14.814s
+2026-07-31 12:01:28,436 [INFO] app.services.transcriber: Raw Segment from Whisper: [0.000 --> 10.800] - ' హాయ గాఇస్ విడియో ఇన్ రోజులు లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో అదే అల్మోస్ట్ కంప్లేట్న�'
+2026-07-31 12:01:28,437 [INFO] app.services.pipeline: [54d91e0e-64b7-4a31-971f-0c07779da424] 63% — Transcribing… 10.8s / 14.8s
+2026-07-31 12:02:44,120 [INFO] app.services.transcriber: Raw Segment from Whisper: [11.780 --> 14.140] - ' చ్వదం ఆందే క్ రేటు కవాస్ నిండాన్న అగే'
+2026-07-31 12:02:44,122 [INFO] app.services.pipeline: [54d91e0e-64b7-4a31-971f-0c07779da424] 81% — Transcribing… 14.1s / 14.8s
+2026-07-31 12:02:44,124 [INFO] app.services.transcriber: Transcription complete: 2 segments
+2026-07-31 12:02:44,128 [INFO] app.services.pipeline: [54d91e0e-64b7-4a31-971f-0c07779da424] 85% — Transcription done — 6 segments
+2026-07-31 12:02:45,151 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+చ్వదం ఆందే క్ రేటు కవాస్
+నిండాన్న అగే
+2026-07-31 12:02:45,153 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-31 12:02:56,083 [INFO] app.services.proofreader: Gemini proofreading output:
+హాయ్ గాయ్స్ వీడియో ఇన్ని రోజులు
+లేట్ అవ్వడానికి కారణం ఏంటంటే వాయిస్ జనరేటర్
+క్యాప్షన్స్ యాప్ మీద వర్క్ చేస్తున్నానో
+అది ఆల్మోస్ట్ కంప్లీట్ అయింది
+చూద్దాం అదెంత కరెక్ట్ గా వస్తుందో
+నిన్నటిలాగే
+2026-07-31 12:02:56,087 [INFO] app.services.proofreader: Gemini proofreading complete ✓
+2026-07-31 12:02:56,088 [INFO] app.services.pipeline: [54d91e0e-64b7-4a31-971f-0c07779da424] 88% — Skipping translation (same language)
+2026-07-31 12:02:56,093 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\54d91e0e-64b7-4a31-971f-0c07779da424\captions.srt (6 entries)
+2026-07-31 12:02:56,096 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\54d91e0e-64b7-4a31-971f-0c07779da424\captions.vtt (6 entries)
+2026-07-31 12:02:56,137 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-31 12:03:02,782 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\54d91e0e-64b7-4a31-971f-0c07779da424\output_captioned.mp4 (5.4 MB)
+2026-07-31 12:03:02,785 [INFO] app.services.pipeline: [54d91e0e-64b7-4a31-971f-0c07779da424] ✅ Job completed successfully
+2026-07-31 12:03:02,785 [INFO] app.services.pipeline: [54d91e0e-64b7-4a31-971f-0c07779da424] Keeping audio.wav for debugging in outputs folder
+2026-07-31 12:04:12,577 [INFO] app.api.video_routes: Uploaded 'test1.mp4' (3.0 MB) — job cb61008f-d371-4946-8bb9-dd47c3aacfa4, mode=te_to_romanized
+2026-07-31 12:04:12,579 [INFO] app.services.pipeline: Pipeline thread started for job cb61008f-d371-4946-8bb9-dd47c3aacfa4
+2026-07-31 12:04:12,580 [INFO] app.services.audio_extractor: Extracting audio: test1.mp4 → audio.wav
+2026-07-31 12:04:12,823 [INFO] app.services.audio_extractor: Audio extracted successfully (0.5 MB)
+2026-07-31 12:04:12,823 [INFO] app.services.pipeline: [cb61008f-d371-4946-8bb9-dd47c3aacfa4] 5% — Transcription started…
+2026-07-31 12:04:12,824 [INFO] app.services.transcriber: Transcribing D:\WORK\Startups\Video_Captioner\video_captioner\outputs\cb61008f-d371-4946-8bb9-dd47c3aacfa4\audio.wav (lang=te)
+2026-07-31 12:04:13,000 [INFO] faster_whisper: Processing audio with duration 00:14.814
+2026-07-31 12:04:13,058 [INFO] faster_whisper: VAD filter removed 00:00.000 of audio
+2026-07-31 12:04:13,085 [INFO] app.services.transcriber: Detected language: te (probability 1.00)
+2026-07-31 12:04:13,086 [INFO] app.services.transcriber: Audio Duration: 14.814s
+2026-07-31 12:04:55,347 [INFO] app.services.transcriber: Raw Segment from Whisper: [0.000 --> 10.800] - ' హాయ గాఇస్ విడియో ఇన్ రోజులు లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో అదే అల్మోస్ట్ కంప్లేట్న�'
+2026-07-31 12:04:55,347 [INFO] app.services.pipeline: [cb61008f-d371-4946-8bb9-dd47c3aacfa4] 63% — Transcribing… 10.8s / 14.8s
+2026-07-31 12:05:27,598 [INFO] app.services.transcriber: Raw Segment from Whisper: [10.800 --> 14.140] - ' దాంతా చ్వదా అందే క్రిటు కవాస్ నిండానాదే'
+2026-07-31 12:05:27,598 [INFO] app.services.pipeline: [cb61008f-d371-4946-8bb9-dd47c3aacfa4] 81% — Transcribing… 14.1s / 14.8s
+2026-07-31 12:05:27,599 [INFO] app.services.transcriber: Transcription complete: 2 segments
+2026-07-31 12:05:27,600 [INFO] app.services.pipeline: [cb61008f-d371-4946-8bb9-dd47c3aacfa4] 85% — Transcription done — 5 segments
+2026-07-31 12:05:27,601 [INFO] app.services.proofreader: Gemini proofreading input:
+హాయ గాఇస్ విడియో ఇన్ రోజులు
+లేటవతా కార్నమీ ఇన్టాంతే వాఇస్ జంరేటు
+కాప్ష్ని ఏ మేన్ వర్క్ చేస్త్నో
+అదే అల్మోస్ట్ కంప్లేట్న�
+దాంతా చ్వదా అందే క్రిటు కవాస్ నిండానాదే
+2026-07-31 12:05:27,602 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-31 12:05:35,220 [INFO] app.services.proofreader: Gemini proofreading output:
+హాయ్ గాయ్స్ వీడియో ఇన్ని రోజులు
+లేట్ అవ్వడానికి కారణం ఏంటంటే వాయిస్ జనరేట్
+క్యాప్షన్స్ మీద నేను వర్క్ చేస్తున్నా
+అది ఆల్మోస్ట్ కంప్లీట్ అయింది
+దాంతో చూద్దాం అంటే క్రియేట్ కావట్లేదు
+2026-07-31 12:05:35,221 [INFO] app.services.proofreader: Gemini proofreading complete ✓
+2026-07-31 12:05:35,222 [INFO] app.services.proofreader: Gemini Romanization input:
+హాయ్ గాయ్స్ వీడియో ఇన్ని రోజులు
+లేట్ అవ్వడానికి కారణం ఏంటంటే వాయిస్ జనరేట్
+క్యాప్షన్స్ మీద నేను వర్క్ చేస్తున్నా
+అది ఆల్మోస్ట్ కంప్లీట్ అయింది
+దాంతో చూద్దాం అంటే క్రియేట్ కావట్లేదు
+2026-07-31 12:05:35,223 [INFO] root: AFC is enabled with max remote calls: 10.
+2026-07-31 12:05:40,946 [INFO] app.services.proofreader: Gemini Romanization output:
+Hi guys video inni rojulu
+late avvadaniki karanam entante voice generate
+captions meeda nenu work chestunna
+adi almost complete ayyindi
+dantho chuddam ante create kavatledu
+2026-07-31 12:05:40,948 [INFO] app.services.proofreader: Gemini Romanization complete ✓
+2026-07-31 12:05:40,948 [INFO] app.services.pipeline: [cb61008f-d371-4946-8bb9-dd47c3aacfa4] 88% — Skipping translation (same language)
+2026-07-31 12:05:40,952 [INFO] app.services.subtitle_writer: SRT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\cb61008f-d371-4946-8bb9-dd47c3aacfa4\captions.srt (5 entries)
+2026-07-31 12:05:40,955 [INFO] app.services.subtitle_writer: VTT written: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\cb61008f-d371-4946-8bb9-dd47c3aacfa4\captions.vtt (5 entries)
+2026-07-31 12:05:40,975 [INFO] app.services.video_renderer: Burning subtitles → output_captioned.mp4
+2026-07-31 12:05:47,193 [INFO] app.services.video_renderer: Video rendered: D:\WORK\Startups\Video_Captioner\video_captioner\outputs\cb61008f-d371-4946-8bb9-dd47c3aacfa4\output_captioned.mp4 (5.4 MB)
+2026-07-31 12:05:47,193 [INFO] app.services.pipeline: [cb61008f-d371-4946-8bb9-dd47c3aacfa4] ✅ Job completed successfully
+2026-07-31 12:05:47,194 [INFO] app.services.pipeline: [cb61008f-d371-4946-8bb9-dd47c3aacfa4] Keeping audio.wav for debugging in outputs folder

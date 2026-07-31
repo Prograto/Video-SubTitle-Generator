@@ -7,6 +7,7 @@ import os
 import sys
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 if sys.platform == "win32":
     try:
@@ -16,10 +17,12 @@ if sys.platform == "win32":
         pass
 
 from fastapi import FastAPI
+from fastapi import Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import HTMLResponse, FileResponse
 
 from app.api import video_routes, status_routes
 from app.core.config import settings
@@ -75,15 +78,17 @@ app.mount("/outputs", StaticFiles(directory=settings.OUTPUT_DIR), name="outputs"
 app.include_router(video_routes.router, prefix="/api/v1", tags=["Video Processing"])
 app.include_router(status_routes.router, prefix="/api/v1", tags=["Status"])
 
-# Root → serve frontend
-from fastapi import Request
-from fastapi.responses import HTMLResponse, FileResponse
+frontend_dist = Path("frontend") / "dist"
+
 
 templates = Jinja2Templates(directory="templates")
 
 
 @app.get("/", response_class=HTMLResponse)
 async def root(request: Request):
+    dist_index = frontend_dist / "index.html"
+    if dist_index.exists():
+        return FileResponse(str(dist_index))
     return templates.TemplateResponse("index.html", {"request": request})
 
 
