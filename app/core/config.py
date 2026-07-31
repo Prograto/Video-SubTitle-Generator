@@ -10,6 +10,7 @@ from pydantic_settings import BaseSettings
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 MODELS_DIR = BASE_DIR / "models"
+IS_RENDER = os.getenv("RENDER", "").lower() == "true" or os.getenv("RENDER_SERVICE_ID") is not None
 
 
 class Settings(BaseSettings):
@@ -20,18 +21,18 @@ class Settings(BaseSettings):
     LOG_FILE: str = str(BASE_DIR / "logs" / "app.log")
 
     # ── Whisper ──────────────────────────────────────────────────
-    WHISPER_MODEL: str = "large-v3-turbo"   # best quality; use "medium" to reduce VRAM
+    WHISPER_MODEL: str = "small" if IS_RENDER else "large-v3-turbo"   # smaller default on Render free tier
     WHISPER_MODEL_PATH: str = ""            # optional local path under ./models
-    WHISPER_DEVICE: str = "cuda"             # "cpu" for CPU-only machines
-    WHISPER_COMPUTE_TYPE: str = "float16"    # "int8" for CPU / low-VRAM
-    WHISPER_BEAM_SIZE: int = 5
-    WHISPER_BEST_OF: int = 5
+    WHISPER_DEVICE: str = "cpu" if IS_RENDER else "cuda"             # "cpu" for CPU-only machines
+    WHISPER_COMPUTE_TYPE: str = "int8" if IS_RENDER else "float16"    # "int8" for CPU / low-VRAM
+    WHISPER_BEAM_SIZE: int = 1 if IS_RENDER else 5
+    WHISPER_BEST_OF: int = 1 if IS_RENDER else 5
     WHISPER_CONDITION_ON_PREVIOUS_TEXT: bool = False
     WHISPER_VAD_FILTER: bool = True
     WHISPER_VAD_THRESHOLD: float = 0.5
     WHISPER_VAD_MIN_SILENCE_DURATION_MS: int = 1000
     WHISPER_VAD_SPEECH_PAD_MS: int = 400
-    WHISPER_CHUNK_LENGTH: int = 20
+    WHISPER_CHUNK_LENGTH: int = 12 if IS_RENDER else 20
     WHISPER_COMPRESSION_RATIO_THRESHOLD: float = 2.4
     WHISPER_LOG_PROB_THRESHOLD: float = -1.0
     WHISPER_NO_SPEECH_THRESHOLD: float = 0.6
@@ -72,7 +73,7 @@ class Settings(BaseSettings):
     FONT_BOX_COLOR: str = "0x00000080"     # semi-transparent black
 
     # ── Misc ────────────────────────────────────────────────────
-    MAX_CONCURRENT_JOBS: int = 2
+    MAX_CONCURRENT_JOBS: int = 1 if IS_RENDER else 2
     JOB_TIMEOUT_SECONDS: int = 7200        # 2 hours
 
     class Config:
