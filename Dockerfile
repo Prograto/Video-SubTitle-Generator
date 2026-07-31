@@ -1,32 +1,34 @@
-# ── Base image with CUDA support ─────────────────────────────
-FROM nvidia/cuda:12.1.0-cudnn8-runtime-ubuntu22.04
+# syntax=docker/dockerfile:1
+
+FROM node:22-alpine AS frontend-builder
+WORKDIR /frontend
+
+COPY frontend/package*.json ./
+RUN npm install
+
+COPY frontend ./
+RUN npm run build
+
+FROM python:3.11-slim AS runtime
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
-# ── System deps ───────────────────────────────────────────────
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    python3.11 python3.11-dev python3-pip \
     ffmpeg \
-    libsm6 libxext6 \
-    curl git \
+    curl \
     && rm -rf /var/lib/apt/lists/*
-
-# Alias python
-RUN ln -s /usr/bin/python3.11 /usr/bin/python
 
 WORKDIR /app
 
-# ── Python dependencies ───────────────────────────────────────
-COPY requirements.txt .
+COPY requirements.txt ./
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt
 
-# ── Application code ──────────────────────────────────────────
 COPY . .
+COPY --from=frontend-builder /frontend/dist ./frontend/dist
 
-# Create runtime directories
 RUN mkdir -p uploads outputs temp logs
 
 EXPOSE 8000

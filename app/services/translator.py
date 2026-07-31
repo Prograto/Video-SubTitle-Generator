@@ -5,15 +5,29 @@ exactly as in the notebook. Lazy-loads and caches the model.
 
 import logging
 import threading
+from pathlib import Path
 from typing import List, Dict, Optional, Callable
 
-from app.core.config import settings, LANG_CODES
+from app.core.config import settings, LANG_CODES, MODELS_DIR
 
 logger = logging.getLogger(__name__)
 
 _tokenizer = None
 _trans_model = None
 _trans_lock = threading.Lock()
+
+
+def _resolve_nllb_model() -> str:
+    if settings.NLLB_MODEL_PATH:
+        explicit = Path(settings.NLLB_MODEL_PATH)
+        if explicit.exists():
+            return str(explicit)
+
+    local_dir = MODELS_DIR / Path(settings.NLLB_MODEL).name
+    if local_dir.exists():
+        return str(local_dir)
+
+    return settings.NLLB_MODEL
 
 
 def _get_translation_model():
@@ -25,11 +39,12 @@ def _get_translation_model():
         if _tokenizer is not None:
             return _tokenizer, _trans_model
 
-        logger.info(f"Loading NLLB translation model '{settings.NLLB_MODEL}'…")
+        model_id = _resolve_nllb_model()
+        logger.info(f"Loading NLLB translation model '{model_id}'…")
         from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 
-        _tokenizer = AutoTokenizer.from_pretrained(settings.NLLB_MODEL)
-        _trans_model = AutoModelForSeq2SeqLM.from_pretrained(settings.NLLB_MODEL)
+        _tokenizer = AutoTokenizer.from_pretrained(model_id)
+        _trans_model = AutoModelForSeq2SeqLM.from_pretrained(model_id)
         logger.info("Translation model loaded ✓")
 
     return _tokenizer, _trans_model

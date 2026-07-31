@@ -1,7 +1,5 @@
 import { useMemo, useState } from 'react'
-import {
-  ArrowRight, ChevronDown, Download, Edit3, Layers3, Menu, Sparkles,
-} from 'lucide-react'
+import { ArrowRight, ChevronDown, Download, Edit3, Layers3, Menu, Sparkles } from 'lucide-react'
 
 const recent = [
   { name: 'Launch Reel', meta: 'MP4 · EN · Neon', time: '2m ago' },
@@ -11,10 +9,22 @@ const recent = [
 
 const exportsList = ['MP4', 'MOV', 'SRT', 'VTT', 'ASS', 'TXT', 'JSON']
 
+const stylePresets = [
+  'Classic', 'Studio', 'Creator', 'Neon', 'Minimal', 'Cinematic', 'Karaoke',
+]
+
+const inAnimations = [
+  'Fade In', 'Pop In', 'Rise Up', 'Slide Left', 'Slide Right', 'Zoom In', 'Blur In', 'Typewriter',
+]
+
+const outAnimations = [
+  'Fade Out', 'Drop', 'Slide Left', 'Slide Right', 'Zoom Out', 'Blur Out', 'None',
+]
+
 const settings = [
   'Language', 'Caption Style', 'Font', 'Font Size', 'Font Weight', 'Letter Spacing',
   'Line Height', 'Text Color', 'Background Color', 'Outline', 'Shadow', 'Position',
-  'Animation', 'Transition', 'Word Highlight', 'Speaker Colors',
+  'In Animation', 'Out Animation', 'Transition', 'Word Highlight', 'Speaker Colors',
 ]
 
 export default function App() {
@@ -35,8 +45,8 @@ export default function App() {
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-sm font-semibold tracking-[0.24em] text-slate-300 uppercase">Video Caption Studio</div>
-              <div className="text-xs text-slate-400">Premium SaaS caption editor</div>
+              <div className="text-sm font-semibold tracking-[0.24em] uppercase text-slate-300">Video Caption Studio</div>
+              <div className="text-xs text-slate-400">Frontend client · premium caption editor</div>
             </div>
           </div>
           <nav className="hidden items-center gap-4 md:flex">
@@ -44,7 +54,10 @@ export default function App() {
             <a className="text-sm text-slate-300 transition hover:text-white" href="#exports">Exports</a>
             <a className="text-sm text-slate-300 transition hover:text-white" href="#projects">Projects</a>
           </nav>
-          <button className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm backdrop-blur-md md:hidden" onClick={() => setSidebarOpen((v) => !v)}>
+          <button
+            className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm backdrop-blur-md md:hidden"
+            onClick={() => setSidebarOpen((v) => !v)}
+          >
             <Menu className="mr-2 inline-block h-4 w-4" /> Menu
           </button>
         </div>
@@ -61,8 +74,8 @@ export default function App() {
                 Build cinematic captions with a studio-grade SaaS experience.
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300 md:text-lg">
-                Inspired by CapCut Web, Descript, VEED, Adobe Express, and Linear.
-                Drag in a video, edit the transcript live, and export polished caption packs for creators.
+                React frontend and FastAPI backend, now separated more clearly for production workflows.
+                Choose premium styles, independent in/out animations, and export polished caption packs.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <button className="rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 px-6 py-3 text-sm font-semibold text-white shadow-glass">
@@ -83,10 +96,11 @@ export default function App() {
                 <div className="rounded-[20px] border border-white/10 bg-black/30 p-6">
                   <div className="text-sm text-slate-400">Speaker 1</div>
                   <div className="mt-3 max-w-md text-2xl font-semibold leading-snug text-white">
-                    Design, edit, and export captions with a premium finish.
+                    Separate in and out animations make captions feel much more polished.
                   </div>
-                  <div className="mt-6 flex gap-2 text-xs text-slate-300">
-                    <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1">Fade</span>
+                  <div className="mt-6 flex flex-wrap gap-2 text-xs text-slate-300">
+                    <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1">Fade In</span>
+                    <span className="rounded-full border border-violet-400/20 bg-violet-400/10 px-3 py-1">Rise Out</span>
                     <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1">Inter</span>
                     <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1">Large</span>
                   </div>
@@ -147,6 +161,48 @@ export default function App() {
               </div>
             </div>
 
+            <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-5 shadow-glass backdrop-blur-xl md:p-6">
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-lg font-semibold">Caption Styles</h2>
+                <span className="text-xs text-slate-400">{stylePresets.length} presets</span>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {stylePresets.map((item) => (
+                  <button key={item} className="rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 text-sm">
+                    {item}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-5 shadow-glass backdrop-blur-xl md:p-6">
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-lg font-semibold">In Animations</h2>
+                <span className="text-xs text-slate-400">{inAnimations.length} choices</span>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {inAnimations.map((item) => (
+                  <button key={item} className="rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 text-sm">
+                    {item}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-5 shadow-glass backdrop-blur-xl md:p-6">
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-lg font-semibold">Out Animations</h2>
+                <span className="text-xs text-slate-400">{outAnimations.length} choices</span>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {outAnimations.map((item) => (
+                  <button key={item} className="rounded-2xl border border-white/10 bg-slate-950/50 px-4 py-3 text-sm">
+                    {item}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div id="exports" className="rounded-[28px] border border-white/10 bg-white/[0.04] p-5 shadow-glass backdrop-blur-xl md:p-6">
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="text-lg font-semibold">Export</h2>
@@ -186,7 +242,12 @@ export default function App() {
           <div id="projects" className="rounded-[28px] border border-white/10 bg-white/[0.04] p-5 shadow-glass backdrop-blur-xl md:p-6">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold">Recent Projects</h2>
-              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search" className="rounded-full border border-white/10 bg-slate-950/50 px-4 py-2 text-sm outline-none" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search"
+                className="rounded-full border border-white/10 bg-slate-950/50 px-4 py-2 text-sm outline-none"
+              />
             </div>
             <div className="space-y-3">
               {filteredRecent.map((item) => (
@@ -219,7 +280,7 @@ export default function App() {
         </section>
 
         <footer className="mt-10 border-t border-white/10 py-8 text-sm text-slate-500">
-          Built for premium caption workflows with React, Tailwind, and FastAPI.
+          Frontend and backend are now clearly separated, with the UI consuming the API rather than blending server templates into the same client.
         </footer>
       </main>
 

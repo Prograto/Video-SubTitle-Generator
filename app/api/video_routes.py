@@ -15,7 +15,16 @@ from fastapi import APIRouter, File, Form, UploadFile, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-from app.core.config import settings, CAPTION_MODES, CAPTION_STYLES, CAPTION_ANIMATIONS, CAPTION_FONTS, CAPTION_SIZES
+from app.core.config import (
+    settings,
+    CAPTION_MODES,
+    CAPTION_STYLES,
+    CAPTION_ANIMATIONS,
+    CAPTION_IN_ANIMATIONS,
+    CAPTION_OUT_ANIMATIONS,
+    CAPTION_FONTS,
+    CAPTION_SIZES,
+)
 from app.core.task_manager import task_manager, JobStatus
 from app.services.pipeline import start_pipeline, rerender_from_segments
 
@@ -50,6 +59,8 @@ async def caption_options():
     return {
         "styles": [{"id": key, **value} for key, value in CAPTION_STYLES.items()],
         "animations": [{"id": key, **value} for key, value in CAPTION_ANIMATIONS.items()],
+        "in_animations": [{"id": key, **value} for key, value in CAPTION_IN_ANIMATIONS.items()],
+        "out_animations": [{"id": key, **value} for key, value in CAPTION_OUT_ANIMATIONS.items()],
         "fonts": [{"id": key, **value} for key, value in CAPTION_FONTS.items()],
         "sizes": [{"id": key, **value} for key, value in CAPTION_SIZES.items()],
     }
@@ -61,6 +72,8 @@ async def upload_video(
     caption_mode: str = Form(...),
     caption_style: str = Form("classic"),
     caption_animation: str = Form("fade"),
+    caption_in_animation: str = Form("fade"),
+    caption_out_animation: str = Form("fade"),
     caption_font: str = Form("Inter"),
     caption_size: str = Form("medium"),
 ):
@@ -88,6 +101,8 @@ async def upload_video(
     choices = {
         "caption_style": (caption_style, CAPTION_STYLES),
         "caption_animation": (caption_animation, CAPTION_ANIMATIONS),
+        "caption_in_animation": (caption_in_animation, CAPTION_IN_ANIMATIONS),
+        "caption_out_animation": (caption_out_animation, CAPTION_OUT_ANIMATIONS),
         "caption_font": (caption_font, CAPTION_FONTS),
         "caption_size": (caption_size, CAPTION_SIZES),
     }
@@ -100,6 +115,8 @@ async def upload_video(
     appearance = {
         "style": caption_style,
         "animation": caption_animation,
+        "in_animation": caption_in_animation,
+        "out_animation": caption_out_animation,
         "font": caption_font,
         "size": caption_size,
     }

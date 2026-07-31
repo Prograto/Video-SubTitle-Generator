@@ -6,6 +6,7 @@ Replicates the exact WhisperModel parameters from the notebook.
 import logging
 import threading
 import re
+from pathlib import Path
 from typing import List, Dict, Callable, Optional
 
 
@@ -222,13 +223,26 @@ def _transcribe_clip(
     return [_segment_from_result(seg) for seg in segments_gen]
 
 
-from app.core.config import settings, WHISPER_LANG_MAP
+from app.core.config import settings, WHISPER_LANG_MAP, MODELS_DIR
 
 logger = logging.getLogger(__name__)
 
 # Module-level model cache — loaded once, reused across requests
 _model = None
 _model_lock = threading.Lock()
+
+
+def _resolve_whisper_model() -> str:
+    if settings.WHISPER_MODEL_PATH:
+        explicit = Path(settings.WHISPER_MODEL_PATH)
+        if explicit.exists():
+            return str(explicit)
+
+    local_dir = MODELS_DIR / settings.WHISPER_MODEL
+    if local_dir.exists():
+        return str(local_dir)
+
+    return settings.WHISPER_MODEL
 
 
 def _get_model():
@@ -241,7 +255,7 @@ def _get_model():
             return _model
 
         logger.info(
-            f"Loading Whisper model '{settings.WHISPER_MODEL}' "
+            f"Loading Whisper model '{_resolve_whisper_model()}' "
             f"on {settings.WHISPER_DEVICE} ({settings.WHISPER_COMPUTE_TYPE})…"
         )
         if settings.HF_TOKEN:
@@ -256,7 +270,7 @@ def _get_model():
 
         try:
             _model = WhisperModel(
-                settings.WHISPER_MODEL,
+                _resolve_whisper_model(),
                 device=settings.WHISPER_DEVICE,
                 compute_type=settings.WHISPER_COMPUTE_TYPE,
             )
@@ -267,7 +281,7 @@ def _get_model():
                 "Falling back to CPU (int8)..."
             )
             _model = WhisperModel(
-                settings.WHISPER_MODEL,
+                _resolve_whisper_model(),
                 device="cpu",
                 compute_type="int8",
             )

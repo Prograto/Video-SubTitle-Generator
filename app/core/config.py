@@ -9,6 +9,7 @@ from pydantic_settings import BaseSettings
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+MODELS_DIR = BASE_DIR / "models"
 
 
 class Settings(BaseSettings):
@@ -20,6 +21,7 @@ class Settings(BaseSettings):
 
     # ── Whisper ──────────────────────────────────────────────────
     WHISPER_MODEL: str = "large-v3-turbo"   # best quality; use "medium" to reduce VRAM
+    WHISPER_MODEL_PATH: str = ""            # optional local path under ./models
     WHISPER_DEVICE: str = "cuda"             # "cpu" for CPU-only machines
     WHISPER_COMPUTE_TYPE: str = "float16"    # "int8" for CPU / low-VRAM
     WHISPER_BEAM_SIZE: int = 5
@@ -45,6 +47,7 @@ class Settings(BaseSettings):
 
     # ── Translation (NLLB) ───────────────────────────────────────
     NLLB_MODEL: str = "facebook/nllb-200-distilled-600M"
+    NLLB_MODEL_PATH: str = ""                # optional local path under ./models
 
     # ── HuggingFace Hub ──────────────────────────────────────────
     HF_TOKEN: str = ""
@@ -136,11 +139,97 @@ CAPTION_MODES = {
 # Curated, renderer-safe caption treatments.  These are deliberately whitelisted
 # rather than accepting raw FFmpeg/ASS values from the browser.
 CAPTION_STYLES = {
-    "classic": {"label": "Classic", "description": "Clean white captions with a cinematic outline", "primary": "FFFFFF", "outline": "000000", "back": "000000", "outline_width": 2, "box": False},
-    "studio": {"label": "Studio", "description": "Refined captions in a soft glass panel", "primary": "FFFFFF", "outline": "101828", "back": "101828", "outline_width": 0, "box": True},
-    "creator": {"label": "Creator", "description": "High-contrast social captions with a highlight", "primary": "FFFFFF", "outline": "111111", "back": "111111", "outline_width": 3, "box": False},
-    "neon": {"label": "Neon", "description": "Electric colour for energetic content", "primary": "6EE7FF", "outline": "08121C", "back": "08121C", "outline_width": 3, "box": False},
-    "minimal": {"label": "Minimal", "description": "Quiet, editorial captions with no heavy treatment", "primary": "FFFFFF", "outline": "101010", "back": "101010", "outline_width": 1, "box": False},
+    "classic": {
+        "label": "Classic",
+        "description": "Clean white captions with a cinematic outline",
+        "primary": "FFFFFF",
+        "outline": "000000",
+        "back": "000000",
+        "outline_width": 2,
+        "box": False,
+        "shadow": True,
+    },
+    "studio": {
+        "label": "Studio",
+        "description": "Refined captions in a soft glass panel",
+        "primary": "FFFFFF",
+        "outline": "101828",
+        "back": "101828",
+        "outline_width": 0,
+        "box": True,
+        "shadow": True,
+    },
+    "creator": {
+        "label": "Creator",
+        "description": "High-contrast social captions with a highlight",
+        "primary": "FFFFFF",
+        "outline": "111111",
+        "back": "111111",
+        "outline_width": 3,
+        "box": False,
+        "shadow": True,
+    },
+    "neon": {
+        "label": "Neon",
+        "description": "Electric colour for energetic content",
+        "primary": "6EE7FF",
+        "outline": "08121C",
+        "back": "08121C",
+        "outline_width": 3,
+        "box": False,
+        "shadow": True,
+    },
+    "minimal": {
+        "label": "Minimal",
+        "description": "Quiet, editorial captions with no heavy treatment",
+        "primary": "FFFFFF",
+        "outline": "101010",
+        "back": "101010",
+        "outline_width": 1,
+        "box": False,
+        "shadow": False,
+    },
+    "cinematic": {
+        "label": "Cinematic",
+        "description": "Soft premium captions with a cinematic feel",
+        "primary": "F8FAFC",
+        "outline": "020617",
+        "back": "020617",
+        "outline_width": 2,
+        "box": False,
+        "shadow": True,
+    },
+    "karaoke": {
+        "label": "Karaoke",
+        "description": "Bold, attention-grabbing word-by-word captions",
+        "primary": "FDE047",
+        "outline": "111827",
+        "back": "111827",
+        "outline_width": 3,
+        "box": False,
+        "shadow": True,
+    },
+}
+
+CAPTION_IN_ANIMATIONS = {
+    "fade": {"label": "Fade In", "description": "A subtle professional dissolve"},
+    "pop": {"label": "Pop In", "description": "A crisp scale-in for short-form video"},
+    "rise": {"label": "Rise Up", "description": "Captions glide gently into place"},
+    "slide_left": {"label": "Slide Left", "description": "Moves in from the left edge"},
+    "slide_right": {"label": "Slide Right", "description": "Moves in from the right edge"},
+    "zoom": {"label": "Zoom In", "description": "A punchy scale-up entrance"},
+    "blur": {"label": "Blur In", "description": "Soft focus resolves into clarity"},
+    "typewriter": {"label": "Typewriter", "description": "Characters appear progressively"},
+}
+
+CAPTION_OUT_ANIMATIONS = {
+    "fade": {"label": "Fade Out", "description": "Gentle dissolve on exit"},
+    "drop": {"label": "Drop", "description": "Slides down and away"},
+    "slide_left": {"label": "Slide Left", "description": "Exits toward the left"},
+    "slide_right": {"label": "Slide Right", "description": "Exits toward the right"},
+    "zoom": {"label": "Zoom Out", "description": "Scales down smoothly"},
+    "blur": {"label": "Blur Out", "description": "Soft blur fades the text away"},
+    "none": {"label": "None", "description": "No exit animation"},
 }
 
 CAPTION_ANIMATIONS = {
